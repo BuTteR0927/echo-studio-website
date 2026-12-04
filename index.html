@@ -96,21 +96,18 @@ select,input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:6p
 .more{min-height:44px;padding:4px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg2);color:var(--blue);font-weight:700}
 .empty{grid-column:1/-1;text-align:center;padding:40px;border:2.5px dashed var(--line);border-radius:26px;color:var(--soft)}
 /* prices */
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
 .ptable{background:var(--card);border:2.5px solid var(--line);border-radius:26px;box-shadow:6px 6px 0 var(--line);overflow:hidden}
-.prow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) auto;gap:6px 22px;align-items:center;padding:16px 22px;border-top:2px dashed var(--pale)}
+.prow{display:grid;grid-template-columns:44px minmax(0,1.3fr) minmax(0,1.6fr) auto;gap:6px 22px;align-items:center;padding:16px 22px;border-top:2px dashed var(--pale)}
 .prow:first-child{border-top:0}
+.prow svg{width:34px;height:34px;color:var(--blue)}
+.prow:nth-child(even) svg{color:var(--pink)}
+#pvoice .prow{grid-template-columns:44px minmax(0,1fr) auto}
+#pvoice .prow span{grid-column:2/-1;grid-row:2}
 .prow b{font:20px Huninn;color:var(--blue)}
 .prow span{color:var(--soft);font-size:15px}
 .prow em{font:normal 22px Huninn;color:var(--blue);white-space:nowrap;text-align:right}
 .prow em small{font:14px "Noto Sans TC";color:var(--soft)}
 .pgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
-.gifts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.gift{background:var(--card);border:2.5px solid var(--line);border-radius:22px;padding:14px;text-align:center;transition:transform .2s}
-.gift:hover{transform:translateY(-4px) rotate(2deg)}
-.gift svg{width:56px;height:56px;margin:0 auto 4px;display:block}
-.gift b{display:block;font:18px Huninn;color:var(--blue)}
-.gift span{font-size:14px;color:var(--soft)}
 /* steps */
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;position:relative}
 .steps::before{content:"";position:absolute;left:8%;right:8%;top:44px;border-top:3px dashed var(--line)}
@@ -161,7 +158,7 @@ dialog[open]{animation:pop .3s cubic-bezier(.3,1.5,.5,1)}
 .spark{position:fixed;pointer-events:none;z-index:70;font-size:18px;color:var(--pink);animation:spk .8s ease-out forwards}
 @keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(160deg);opacity:0}}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}.pgrid,.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.links{order:3;width:100%;justify-content:space-between}.brand{font-size:19px}.prow{grid-template-columns:minmax(0,1fr) auto}.prow span{grid-column:1/-1;grid-row:2}.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px;text-align:left;align-items:start}.steps .ic{width:64px;height:64px;margin:0;grid-row:span 2}.steps .ic svg{width:30px;height:30px}.sticker{border-radius:22px;box-shadow:6px 6px 0 var(--line)}.fl{transform:scale(.7)}}
+@media(max-width:600px){.links{order:3;width:100%;justify-content:space-between}.brand{font-size:19px}.prow{grid-template-columns:34px minmax(0,1fr) auto;padding:14px 16px}.prow svg{width:28px;height:28px}.prow span{grid-column:2/-1;grid-row:2}.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px;text-align:left;align-items:start}.steps .ic{width:64px;height:64px;margin:0;grid-row:span 2}.steps .ic svg{width:30px;height:30px}.sticker{border-radius:22px;box-shadow:6px 6px 0 var(--line)}.fl{transform:scale(.7)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -208,23 +205,16 @@ dialog[open]{animation:pop .3s cubic-bezier(.3,1.5,.5,1)}
     <select id="sort" aria-label="排序"><option value="on">在線優先</option><option value="lo">價格低到高</option><option value="hi">價格高到低</option><option value="fav">我的收藏</option></select>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="note" style="margin-top:18px">陪玩師、價格與在線狀態為示範內容，上線前請換成工作室的真實資料。</p>
+  <p class="note" style="margin-top:18px">陪玩師與在線狀態為示範內容，上線前請換成工作室的真實資料。</p>
 </div></section>
 
 <section class="band dots" id="price" style="background-color:var(--bg2)"><div class="wrap">
-  <div class="sh"><div><h2>價目表</h2><p>以下為基本價格，各陪玩師的個人價格以卡片標示為準。</p></div></div>
+  <div class="sh"><div><h2>價目表</h2><p>所有陪玩師統一價格，單位為新台幣。沒有列入的遊戲暫時不支援陪玩。</p></div></div>
   <div class="pgrid">
-    <div>
-      <div class="tabs" id="ptabs" role="tablist"></div>
-      <div class="ptable" id="ptable" role="tabpanel"></div>
-    </div>
-    <div class="box">
-      <h3>禮物 &amp; 打賞</h3>
-      <div class="gifts" id="gifts"></div>
-      <p class="note" style="margin:14px 0 0">禮物同樣在 Discord 透過機器人贈送。</p>
-    </div>
+    <div><h3 class="disp" style="font-size:24px;color:var(--blue);margin-bottom:12px">遊戲陪玩</h3><div class="ptable" id="pgame"></div></div>
+    <div><h3 class="disp" style="font-size:24px;color:var(--blue);margin-bottom:12px">語聊 &amp; 唱歌</h3><div class="ptable" id="pvoice"></div>
+      <p class="note" style="margin:14px 4px 0">想玩的遊戲不在清單上？可以先到 Discord 問問看，開放後會更新在這裡。</p></div>
   </div>
-  <p class="note" style="margin-top:18px">價格為示範內容（新台幣）。</p>
 </div></section>
 
 <section class="band" id="how"><div class="wrap">
@@ -258,28 +248,32 @@ dialog[open]{animation:pop .3s cubic-bezier(.3,1.5,.5,1)}
 <script>
 {
 const DC='https://discord.gg/BkwYcdhCSN';
-const GAMES=['英雄聯盟','特戰英豪','APEX','傳說對決','原神','鬥陣特攻','Minecraft','蛋仔派對','PUBG','聊天陪伴'];
-const P=[
- {n:'小柚',g:'女',v:'甜妹音',games:['英雄聯盟','傳說對決','聊天陪伴'],p:280,s:'on',rank:'英雄聯盟 鑽石',hue:'#ff9cc6',t:'笑點很低的輔助控，會一直誇你打得好。',time:'每天 20:00–02:00'},
- {n:'阿澈',g:'男',v:'少年音',games:['特戰英豪','APEX','PUBG'],p:350,s:'on',rank:'特戰英豪 超凡',hue:'#7fa2ff',t:'槍法穩、報點清楚，想上分找我。',time:'平日 21:00 後'},
- {n:'奶糖',g:'女',v:'軟萌音',games:['原神','蛋仔派對','Minecraft','聊天陪伴'],p:220,s:'busy',rank:'原神 滿等',hue:'#ffd08a',t:'喜歡蓋房子跟睡前聊天，慢慢玩不趕路。',time:'週末全天'},
- {n:'星野',g:'男',v:'低音炮',games:['英雄聯盟','鬥陣特攻','聊天陪伴'],p:320,s:'on',rank:'英雄聯盟 大師',hue:'#9b8cff',t:'聲音很好睡，打野帶飛也可以。',time:'每天 22:00–04:00'},
- {n:'布丁',g:'女',v:'元氣音',games:['APEX','鬥陣特攻','蛋仔派對'],p:260,s:'off',rank:'APEX 白金',hue:'#ffb86b',t:'很吵但很開心，輸了也會逗你笑。',time:'週二、四、六'},
- {n:'夜貓',g:'女',v:'御姐音',games:['特戰英豪','PUBG','聊天陪伴'],p:380,s:'on',rank:'特戰英豪 神話',hue:'#6fd0ff',t:'冷靜指揮型，深夜場專屬。',time:'每天 00:00–06:00'},
- {n:'檸檬',g:'男',v:'溫柔音',games:['原神','Minecraft','傳說對決'],p:200,s:'busy',rank:'傳說對決 宗師',hue:'#c8f07a',t:'新手友善，不會的都可以慢慢教。',time:'平日 19:00–23:00'},
- {n:'栗子',g:'女',v:'奶音',games:['傳說對決','蛋仔派對','聊天陪伴'],p:240,s:'on',rank:'傳說對決 傳說',hue:'#ffa3a3',t:'會唱歌也會講故事，陪你到想睡為止。',time:'每天 21:00–01:00'}
-];
-const ST={on:['在線','#28c76f'],busy:['陪玩中','#ffb020'],off:['休息中','#a0a8c8']};
-const PRICES={
- '娛樂陪玩':[['一般場','輕鬆玩、聊天開黑，不保勝場','250','/小時'],['雙人同行','同時預約兩位陪玩師','480','/小時'],['包夜場','00:00–06:00 連續六小時','1,350','/場']],
- '技術上分':[['排位陪打','依段位加價，詳情問機器人','350','/小時起'],['教學場','覆盤、講解、針對你的弱點練習','400','/小時'],['指定英雄／角色','指定陪玩師使用的英雄或角色','+50','/小時']],
- '語音聊天':[['純聊天','不玩遊戲，單純聊天陪伴','200','/小時'],['哄睡','睡前陪聊、講故事','220','/半小時'],['唱歌點歌','一首歌','50','/首']],
- '專屬時段':[['包週','每週固定 3 個時段，各 2 小時','1,600','/週'],['生日驚喜','錄音祝福加 1 小時陪玩','500','/次'],['加時','當場延長，以 30 分鐘計','130','/30 分']]
+const SVC={
+ '特戰英豪':{p:300,u:'/小時',d:'5v5 戰術射擊，排位、一般都可以',i:'star4'},
+ '英雄聯盟':{p:300,u:'/小時',name:'英雄聯盟 峽谷／ARAM',d:'召喚峽谷或隨機單中 ARAM',i:'heart'},
+ '聯盟戰棋':{p:280,u:'/小時',name:'聯盟戰棋 TFT',d:'一起研究陣容、輕鬆下棋',i:'bow'},
+ 'Apex':{p:300,u:'/小時',name:'Apex 英雄',d:'大逃殺組隊，報點、救人包辦',i:'star4'},
+ '三角洲行動':{p:300,u:'/小時',d:'戰術射擊，烽火地帶、全面戰場',i:'heart'},
+ '其他遊戲':{p:280,u:'/小時',d:'工作室有開放的其他遊戲，請先在 Discord 確認',i:'bow'},
+ '語聊':{p:200,u:'/半小時',name:'語音聊天',d:'不玩遊戲，單純聊天陪伴',i:'heart'},
+ '唱歌':{p:100,u:'/首',d:'點歌、生日歌、睡前歌都可以',i:'star4'}
 };
-const GIFTS=[['小愛心','10','#ff6fae','heart'],['蝴蝶結','66','#2b4bd6','bow'],['閃閃星','168','#ffb020','star4'],['大愛心','520','#ff3d8b','heart']];
+const GAMES=['特戰英豪','英雄聯盟','聯盟戰棋','Apex','三角洲行動','語聊','唱歌'];
+const P=[
+ {n:'小柚',g:'女',v:'甜妹音',games:['英雄聯盟','聯盟戰棋','語聊'],s:'on',rank:'英雄聯盟 鑽石',hue:'#ff9cc6',t:'笑點很低的輔助控，ARAM 也會一直誇你打得好。',time:'每天 20:00–02:00'},
+ {n:'阿澈',g:'男',v:'少年音',games:['特戰英豪','Apex','三角洲行動'],s:'on',rank:'特戰英豪 超凡',hue:'#7fa2ff',t:'槍法穩、報點清楚，想上分找我。',time:'平日 21:00 後'},
+ {n:'奶糖',g:'女',v:'軟萌音',games:['聯盟戰棋','語聊','唱歌'],s:'busy',rank:'聯盟戰棋 大師',hue:'#ffd08a',t:'喜歡慢慢下棋跟睡前聊天，不趕路。',time:'週末全天'},
+ {n:'星野',g:'男',v:'低音炮',games:['英雄聯盟','特戰英豪','語聊'],s:'on',rank:'英雄聯盟 大師',hue:'#9b8cff',t:'聲音很好睡，打野帶飛也可以。',time:'每天 22:00–04:00'},
+ {n:'布丁',g:'女',v:'元氣音',games:['Apex','三角洲行動','英雄聯盟'],s:'off',rank:'Apex 白金',hue:'#ffb86b',t:'很吵但很開心，輸了也會逗你笑。',time:'週二、四、六'},
+ {n:'夜貓',g:'女',v:'御姐音',games:['特戰英豪','三角洲行動','語聊'],s:'on',rank:'特戰英豪 神話',hue:'#6fd0ff',t:'冷靜指揮型，深夜場專屬。',time:'每天 00:00–06:00'},
+ {n:'檸檬',g:'男',v:'溫柔音',games:['聯盟戰棋','英雄聯盟'],s:'busy',rank:'聯盟戰棋 鑽石',hue:'#c8f07a',t:'新手友善，不會的都可以慢慢教。',time:'平日 19:00–23:00'},
+ {n:'栗子',g:'女',v:'奶音',games:['英雄聯盟','唱歌','語聊'],s:'on',rank:'英雄聯盟 黃金',hue:'#ffa3a3',t:'會唱歌也會講故事，陪你到想睡為止。',time:'每天 21:00–01:00'}
+];
+P.forEach(c=>{c.p=SVC[c.games[0]].p;c.u=SVC[c.games[0]].u});
+const ST={on:['在線','#28c76f'],busy:['陪玩中','#ffb020'],off:['休息中','#a0a8c8']};
 const STEPS=[['加入 Discord','點連結加入依可伺服器，先看一下公告。','dc'],['挑陪玩師','在網站或頻道看介紹，複製想要的下單資訊。','heart'],['跟機器人下單','到下單頻道使用機器人，填寫陪玩師、遊戲與時段。','bow'],['確認並付款','機器人會給你確認單與付款方式，完成後通知陪玩師。','star4'],['開始開黑','陪玩師會在約定時間進語音房找你。','heart']];
 const RULES=['預約時間到後 10 分鐘內未進語音房，以開始計時處理。','請互相尊重，禁止騷擾、辱罵或要求違規內容。','陪玩師有權拒絕不舒服的要求，並可隨時結束服務。','不提供代練、外掛或任何違反遊戲規範的服務。','付款完成並經機器人確認後，才算預約成功。','未滿 18 歲請在家長同意下使用服務。'];
-const FAQ=[['為什麼網站不能直接下單？','所有訂單都由 Discord 機器人統一處理，方便確認時段、付款與客服，紀錄也都會留在你的 Discord 裡。'],['可以先跟陪玩師聊聊再決定嗎？','可以，在 Discord 透過機器人開詢問單就好，客服或陪玩師會回覆你。'],['可以取消或改時間嗎？','開始前 2 小時通知可免費改期一次；臨時取消請依 Discord 公告的退款規則處理。'],['付款方式有哪些？','付款方式由 Discord 機器人在確認訂單時提供，以伺服器公告為準。'],['想加入成為陪玩師？','歡迎！在 Discord 的招募頻道填寫申請，我們會盡快聯絡你。']];
+const FAQ=[['目前支援哪些遊戲？','特戰英豪、英雄聯盟（峽谷／ARAM）、聯盟戰棋 TFT、Apex、三角洲行動，以及語聊和唱歌。沒有列入的遊戲暫時不支援陪玩。'],['為什麼網站不能直接下單？','所有訂單都由 Discord 機器人統一處理，方便確認時段、付款與客服，紀錄也都會留在你的 Discord 裡。'],['可以先跟陪玩師聊聊再決定嗎？','可以，在 Discord 透過機器人開詢問單就好，客服或陪玩師會回覆你。'],['可以取消或改時間嗎？','開始前 2 小時通知可免費改期一次；臨時取消請依 Discord 公告的退款規則處理。'],['付款方式有哪些？','付款方式由 Discord 機器人在確認訂單時提供，以伺服器公告為準。'],['想加入成為陪玩師？','歡迎！在 Discord 的招募頻道填寫申請，我們會盡快聯絡你。']];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let favs=[];try{favs=JSON.parse(localStorage.getItem('echoFav')||'[]')}catch(e){}
@@ -288,21 +282,21 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 
 const avatar=(c,i)=>`<svg viewBox="0 0 200 160" aria-hidden="true"><defs><pattern id="d${i}" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.6" fill="#2b4bd6" opacity=".25"/></pattern></defs><rect width="200" height="160" fill="${c.hue}"/><rect width="200" height="160" fill="url(#d${i})"/><g transform="translate(100 98)"><path d="M-46-22 -40-66-12-44ZM46-22 40-66 12-44Z" fill="#fff" stroke="#2b4bd6" stroke-width="4" stroke-linejoin="round"/><ellipse rx="54" ry="48" fill="#fff" stroke="#2b4bd6" stroke-width="4"/><ellipse cx="-20" cy="-2" rx="6" ry="8" fill="#14205c"/><ellipse cx="20" cy="-2" rx="6" ry="8" fill="#14205c"/><circle cx="-18" cy="-5" r="2" fill="#fff"/><circle cx="22" cy="-5" r="2" fill="#fff"/><ellipse cx="-34" cy="12" rx="9" ry="5" fill="#ff6fae" opacity=".55"/><ellipse cx="34" cy="12" rx="9" ry="5" fill="#ff6fae" opacity=".55"/><path d="M-7 12q7 7 14 0" fill="none" stroke="#14205c" stroke-width="3" stroke-linecap="round"/>${c.g==='女'?'<use href="#bow" x="14" y="-62" width="44" height="28" style="color:#ff6fae"/>':'<use href="#star4" x="26" y="-62" width="22" height="22" style="color:#2b4bd6"/>'}</g><text x="14" y="148" font-family="Huninn" font-size="18" fill="#14205c" opacity=".55">${esc(c.n)}</text></svg>`;
 
-const orderText=c=>`【依可陪玩 下單】陪玩師：${c.n}｜遊戲：${c.games[0]}｜時段：（請填寫）｜時數：1 小時`;
+const orderText=c=>`【依可陪玩 下單】陪玩師：${c.n}｜項目：${c.games[0]}｜時段：（請填寫）｜數量：1`;
 
 function render(){
   const q=$('#q').value.trim(),sort=$('#sort').value;
   let L=P.map((c,i)=>({...c,i})).filter(c=>(game==='全部'||c.games.includes(game))&&(!q||(c.n+c.v+c.games.join()).includes(q)));
   if(sort==='fav')L=L.filter(c=>favs.includes(c.n));
   const o={on:0,busy:1,off:2};
-  L.sort(sort==='lo'?(a,b)=>a.p-b.p:sort==='hi'?(a,b)=>b.p-a.p:(a,b)=>o[a.s]-o[b.s]);
-  $('#grid').innerHTML=L.length?L.map(c=>`<article class="card"><div class="pic">${avatar(c,c.i)}<span class="st"><i style="background:${ST[c.s][1]}"></i>${ST[c.s][0]}</span><button class="like" data-like="${esc(c.n)}" aria-pressed="${favs.includes(c.n)}" aria-label="收藏 ${esc(c.n)}">♥</button></div><h3>${esc(c.n)}<small>${esc(c.g)}・${esc(c.rank)}</small></h3><div class="tags"><span class="tag v">${esc(c.v)}</span>${c.games.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}</div><p>${esc(c.t)}</p><div class="row"><span class="price">NT$${c.p}<small> /小時</small></span><button class="more" data-open="${c.i}">看介紹</button></div></article>`).join(''):`<div class="empty">${sort==='fav'?'還沒有收藏的陪玩師，按卡片上的愛心收藏吧。':'沒有符合條件的陪玩師，換個遊戲或關鍵字試試。'}</div>`;
+  L.sort(sort==='lo'?(a,b)=>a.p-b.p||o[a.s]-o[b.s]:sort==='hi'?(a,b)=>b.p-a.p||o[a.s]-o[b.s]:(a,b)=>o[a.s]-o[b.s]);
+  $('#grid').innerHTML=L.length?L.map(c=>`<article class="card"><div class="pic">${avatar(c,c.i)}<span class="st"><i style="background:${ST[c.s][1]}"></i>${ST[c.s][0]}</span><button class="like" data-like="${esc(c.n)}" aria-pressed="${favs.includes(c.n)}" aria-label="收藏 ${esc(c.n)}">♥</button></div><h3>${esc(c.n)}<small>${esc(c.g)}・${esc(c.rank)}</small></h3><div class="tags"><span class="tag v">${esc(c.v)}</span>${c.games.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}</div><p>${esc(c.t)}</p><div class="row"><span class="price">NT$${c.p}<small> ${c.u}</small></span><button class="more" data-open="${c.i}">看介紹</button></div></article>`).join(''):`<div class="empty">${sort==='fav'?'還沒有收藏的陪玩師，按卡片上的愛心收藏吧。':'沒有符合條件的陪玩師，換個遊戲或關鍵字試試。'}</div>`;
 }
 function chips(){$('#gameChips').innerHTML=['全部',...GAMES].map(g=>`<button class="chip" data-g="${g}" aria-pressed="${g===game}">${g}</button>`).join('')}
 
 function openCard(i){
   const c=P[i];
-  $('#md').innerHTML=`<div class="pic">${avatar(c,'m'+i)}<span class="st"><i style="background:${ST[c.s][1]}"></i>${ST[c.s][0]}</span></div><h3>${esc(c.n)}</h3><p style="margin:0;color:var(--soft)">${esc(c.t)}</p><dl><dt>聲線</dt><dd>${esc(c.v)}</dd><dt>遊戲</dt><dd>${c.games.map(esc).join('、')}</dd><dt>段位</dt><dd>${esc(c.rank)}</dd><dt>可約時段</dt><dd>${esc(c.time)}</dd><dt>價格</dt><dd>NT$${c.p} /小時</dd></dl><div class="tags" style="padding:10px;border-radius:14px;background:var(--bg2)"><code style="background:none">${esc(orderText(c))}</code></div><div class="acts"><button class="btn pri" data-copy="${i}">複製下單資訊</button><a class="btn" href="${DC}" target="_blank" rel="noopener"><svg><use href="#dc"/></svg>前往 Discord</a></div>`;
+  $('#md').innerHTML=`<div class="pic">${avatar(c,'m'+i)}<span class="st"><i style="background:${ST[c.s][1]}"></i>${ST[c.s][0]}</span></div><h3>${esc(c.n)}</h3><p style="margin:0;color:var(--soft)">${esc(c.t)}</p><dl><dt>聲線</dt><dd>${esc(c.v)}</dd><dt>遊戲</dt><dd>${c.games.map(esc).join('、')}</dd><dt>段位</dt><dd>${esc(c.rank)}</dd><dt>可約時段</dt><dd>${esc(c.time)}</dd><dt>價格</dt><dd>${c.games.map(g=>`${esc(g)} NT$${SVC[g].p}${SVC[g].u}`).join('<br>')}</dd></dl><div class="tags" style="padding:10px;border-radius:14px;background:var(--bg2)"><code style="background:none">${esc(orderText(c))}</code></div><div class="acts"><button class="btn pri" data-copy="${i}">複製下單資訊</button><a class="btn" href="${DC}" target="_blank" rel="noopener"><svg><use href="#dc"/></svg>前往 Discord</a></div>`;
   $('#dlg').showModal();
 }
 
@@ -318,7 +312,6 @@ document.addEventListener('click',e=>{
   else if(t.dataset.like){const n=t.dataset.like;favs=favs.includes(n)?favs.filter(x=>x!==n):[...favs,n];try{localStorage.setItem('echoFav',JSON.stringify(favs))}catch(err){}if(favs.includes(n)){burst(e.clientX,e.clientY,10);toast(`已收藏 ${n} ♥`)}render()}
   else if(t.dataset.open){openCard(+t.dataset.open)}
   else if(t.dataset.copy){const txt=orderText(P[+t.dataset.copy]);navigator.clipboard?.writeText(txt).then(()=>toast('已複製，貼到 Discord 下單頻道就好'),()=>toast('無法自動複製，請手動選取上方文字')).catch?.(()=>{});burst(e.clientX,e.clientY)}
-  else if(t.dataset.tab){ptab(t.dataset.tab)}
   else if(t.id==='dlgX'){$('#dlg').close()}
   else if(t.classList.contains('btn')||t.classList.contains('chip'))burst(e.clientX,e.clientY,6);
 });
@@ -326,17 +319,15 @@ document.addEventListener('click',e=>{if(e.target.closest('a.btn'))burst(e.clien
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').close()});
 $('#q').addEventListener('input',render);$('#sort').addEventListener('change',render);
 
-function ptab(k){
-  $('#ptabs').innerHTML=Object.keys(PRICES).map(n=>`<button class="chip" role="tab" data-tab="${n}" aria-pressed="${n===k}" aria-selected="${n===k}">${n}</button>`).join('');
-  $('#ptable').innerHTML=PRICES[k].map(r=>`<div class="prow"><b>${r[0]}</b><span>${r[1]}</span><em>NT$${r[2]}<small>${r[3]}</small></em></div>`).join('');
-}
-$('#gifts').innerHTML=GIFTS.map(g=>`<div class="gift"><svg style="color:${g[2]}"><use href="#${g[3]}"/></svg><b>${g[0]}</b><span>NT$${g[1]}</span></div>`).join('');
+const prow=k=>{const v=SVC[k];return `<div class="prow"><svg><use href="#${v.i}"/></svg><b>${v.name||k}</b><span>${v.d}</span><em>NT$${v.p}<small>${v.u}</small></em></div>`};
+$('#pgame').innerHTML=['特戰英豪','英雄聯盟','聯盟戰棋','Apex','三角洲行動','其他遊戲'].map(prow).join('');
+$('#pvoice').innerHTML=['語聊','唱歌'].map(prow).join('');
 $('#steps').innerHTML=STEPS.map(s=>`<li><div class="ic"><svg><use href="#${s[2]}"/></svg></div><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
 $('#rules').innerHTML=RULES.map(r=>`<li>${r}</li>`).join('');
 $('#faqs').innerHTML=FAQ.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
-const mq=GAMES.map(g=>`<span>${g}</span>`).join('');$('#marq').innerHTML=mq+mq;
+const mq=['特戰英豪','英雄聯盟','聯盟戰棋 TFT','Apex 英雄','三角洲行動','語音聊天','唱歌'].map(g=>`<span>${g}</span>`).join('');$('#marq').innerHTML=mq+mq;
 $('#onlineCount').textContent=`目前 ${P.filter(c=>c.s==='on').length} 位陪玩師在線（示範）`;
-chips();render();ptab('娛樂陪玩');
+chips();render();
 }
 </script>
 </body>
