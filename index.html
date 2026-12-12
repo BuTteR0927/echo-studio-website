@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-page="main">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,28 +16,7 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
-<script>
-/* ================== 網站主題設定（改這裡就能換風格） ==================
-   skin：平常使用的主題
-     'main'     明亮奇幻：粉紅二遊風（目前的主要版本）
-     'fantasy'  幻境：原神、鳴潮風，深藍夜空配金色
-     'neon'     夜間霓虹：深色底配霓虹粉與青色
-   schedule：指定日期自動換主題（月-日，頭尾都算），過了自動換回 skin
-   預覽：在網址後面加 #skin-fantasy 或 #skin-neon，只影響你自己這一頁
-   ==================================================================== */
-window.SITE={
-  skin:'main',
-  schedule:[
-    // {from:'12-20', to:'12-26', skin:'neon'},   // 例：聖誕節期間換成夜間霓虹
-  ]
-};
-(function(){var S=window.SITE,d=new Date(),md=('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),k=S.skin;
-(S.schedule||[]).forEach(function(r){var a=r.from,b=r.to;if(a<=b?(md>=a&&md<=b):(md>=a||md<=b))k=r.skin});
-var m=location.hash.match(/^#skin-([a-z0-9]+)/);if(m)k=m[1];
-var F={fantasy:'family=Noto+Serif+TC:wght@500;700;900&family=Cinzel:wght@500;700',neon:'family=Orbitron:wght@500;700;900'};
-document.documentElement.setAttribute('data-skin',k);
-if(F[k]){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+F[k]+'&display=swap';document.head.appendChild(l)}})();
-</script>
+<script src="js/site.js"></script>
 <style>
 /* 依可陪玩工作室 v2 — 蔚藍檔案的明亮 × 原神的奇幻
    色票：桃紅 var(--pk) 主色 / 深莓 var(--berry) / 櫻花粉 var(--sakura) / 薰衣草 var(--lav) / 冰藍 var(--ice) / 毛衣灰 var(--gray) / 星光金 var(--gold) */
@@ -592,155 +571,6 @@ details p{margin:0 0 14px 32px;color:var(--soft);animation:fadeUp .35s both}
 @media(max-width:520px){.brand span{display:none}.dc span{display:none}.dc{padding:0 14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero .e{opacity:1}#fx{display:none}}
 
-/* =====================================================================
-   主題：幻境（fantasy）— 原神、鳴潮風
-   ===================================================================== */
-:root[data-skin=fantasy]{
---pk:#2f8fa3;--pk2:#6cc3cf;--pk3:#4aa7b5;--berry:#0f1c33;--deep2:#1d3557;--deep3:#08101f;--shadow:#0b1a2e;
---sakura:#dcebef;--lav:#b9c4e8;--lavpale:#eef1fb;--ice:#cfe8ee;--gray:#9aa3ad;
---gold:#d4b26a;--gold2:#ecd49a;--gold3:#9c7a36;--goldpale:#fbf3df;--pkpale:#e6f2f3;
---ink:#1b2433;--head:#14233d;--soft:#5b6676;--bg:#f6f3ea;--bg2:#efe9da;--bg3:#e2dccb;--surface:#fffdf7;--on:#fff;--ondeep:#f1ead6;--ondeep2:#b9c3d4;
---fd:"Noto Serif TC",serif;--fe:Cinzel,serif;--sk:0;--rc:8px;
---fx1:#ffe7a8;--fx2:#a8f0ff;--fx3:#f4d27a;--fx4:#9fe3ff;--fxshape:orb}
-[data-skin=fantasy] h1,[data-skin=fantasy] h2,[data-skin=fantasy] h3,[data-skin=fantasy] .disp{font-weight:700;letter-spacing:.04em}
-[data-skin=fantasy] .en{letter-spacing:.12em}
-[data-skin=fantasy] #load{background:radial-gradient(circle at 50% 40%,#24456b,#0f1c33 70%)}
-[data-skin=fantasy] .ld .tip,[data-skin=fantasy] .ld .pct,[data-skin=fantasy] .mute{color:var(--ondeep2)}
-[data-skin=fantasy] .tap{color:var(--gold2)}
-[data-skin=fantasy] .bar{background:var(--deep2);border-color:var(--gold)}
-[data-skin=fantasy] .bar i{background:linear-gradient(90deg,var(--gold3),var(--gold2))}
-/* hero：暮色星空 */
-[data-skin=fantasy] .hero{background:linear-gradient(180deg,#0b1529 0%,#1b3558 42%,#3d6a86 70%,#d9bd84 100%)}
-[data-skin=fantasy] .hero .ht{background-image:radial-gradient(rgba(255,255,255,.7) 1px,transparent 1.3px),radial-gradient(rgba(255,240,200,.5) 1px,transparent 1.4px);background-size:90px 90px,140px 140px;background-position:0 0,40px 60px;mask:linear-gradient(#000 0,#000 45%,transparent 70%)}
-[data-skin=fantasy] .band1{top:auto;bottom:-6%;height:34%;transform:none;opacity:1;background:radial-gradient(ellipse 60% 70% at 20% 100%,rgba(255,250,235,.55),transparent 70%),radial-gradient(ellipse 50% 60% at 75% 100%,rgba(255,250,235,.45),transparent 70%),radial-gradient(ellipse 80% 60% at 50% 110%,rgba(246,243,234,.9),transparent 70%)}
-[data-skin=fantasy] .band1::after{color:rgba(212,178,106,.18);font-family:var(--fe);top:40%}
-[data-skin=fantasy] .band2{top:auto;bottom:0;height:3%;transform:none;background:linear-gradient(transparent,var(--bg))}
-[data-skin=fantasy] .tagline h1{color:var(--ondeep);text-shadow:0 2px 12px rgba(8,16,31,.6)}
-[data-skin=fantasy] .tagline::before{background:linear-gradient(90deg,transparent,var(--gold))}
-[data-skin=fantasy] .info p{color:var(--ondeep2)}
-[data-skin=fantasy] .info .logo{filter:drop-shadow(0 0 18px rgba(255,240,210,.45))}
-[data-skin=fantasy] .halo{filter:drop-shadow(0 0 14px rgba(244,210,122,.9))}
-[data-skin=fantasy] #xk{filter:drop-shadow(0 0 30px rgba(168,240,255,.25)) drop-shadow(0 18px 30px rgba(8,16,31,.4))}
-[data-skin=fantasy] .pin{background:rgba(15,28,51,.85);color:var(--ondeep);border-color:var(--gold)}
-[data-skin=fantasy] .pin b{color:var(--gold2)}
-[data-skin=fantasy] .chip{background:rgba(15,28,51,.6);color:var(--ondeep);border-color:var(--gold)}
-/* HUD */
-[data-skin=fantasy] .brand,[data-skin=fantasy] .menu{background:rgba(11,21,41,.7);border-color:var(--gold)}
-[data-skin=fantasy] .brand span,[data-skin=fantasy] .menu a{color:var(--ondeep)}
-[data-skin=fantasy] .menu a small{color:var(--gold2)}
-[data-skin=fantasy] .menu a:hover,[data-skin=fantasy] .menu a.act{background:linear-gradient(180deg,transparent,rgba(212,178,106,.35));color:#fff;box-shadow:inset 0 -2px 0 var(--gold)}
-[data-skin=fantasy] .ib{background:rgba(11,21,41,.7);border-color:var(--gold);color:var(--gold2)}
-[data-skin=fantasy] .ib:hover{background:var(--gold);color:var(--berry)}
-[data-skin=fantasy] .menu.open{background:rgba(11,21,41,.95)}
-/* 按鈕：圓角膠囊＋金邊 */
-[data-skin=fantasy] .cta,[data-skin=fantasy] .btn,[data-skin=fantasy] .dc,[data-skin=fantasy] .pull,[data-skin=fantasy] .tab{border-radius:999px}
-[data-skin=fantasy] .cta.pri,[data-skin=fantasy] .btn.pri,[data-skin=fantasy] .dc,[data-skin=fantasy] .pull.ten{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--berry);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6),inset 0 -3px 0 rgba(156,122,54,.45)}
-[data-skin=fantasy] .pull.ten small{color:var(--deep2)}
-[data-skin=fantasy] .cta.sec{background:rgba(11,21,41,.55);color:var(--gold2);box-shadow:inset 0 0 0 1.5px var(--gold)}
-[data-skin=fantasy] .sect .cta.sec,[data-skin=fantasy] .btn.sec{background:var(--surface);color:var(--head);box-shadow:inset 0 0 0 1.5px var(--gold)}
-[data-skin=fantasy] .pull{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--head)}
-/* 對話框：原神式深色劇情框 */
-[data-skin=fantasy] .dlg{background:linear-gradient(180deg,rgba(11,21,41,.86),rgba(8,16,31,.94));border:1px solid var(--gold);border-radius:10px}
-[data-skin=fantasy] .dlg::before{border-color:rgba(212,178,106,.35);border-radius:6px}
-[data-skin=fantasy] #say{color:var(--ondeep)}
-[data-skin=fantasy] .nm b{color:var(--gold2)}
-[data-skin=fantasy] .face{box-shadow:0 0 0 2px var(--gold)}
-[data-skin=fantasy] .dlg .nx{color:var(--gold)}
-/* 區塊：象牙羊皮紙＋金框 */
-[data-skin=fantasy] #members,[data-skin=fantasy] .notice{background-color:var(--bg);background-image:radial-gradient(rgba(212,178,106,.18) 1px,transparent 1.4px);background-size:22px 22px}
-[data-skin=fantasy] .shd h2::after{content:"";display:block;width:120px;height:10px;margin:12px auto 0;background:radial-gradient(circle,var(--gold) 2.5px,transparent 3px) center/10px 10px no-repeat,linear-gradient(90deg,transparent,var(--gold),transparent) center/100% 1px no-repeat}
-[data-skin=fantasy] .shd .bgw{color:rgba(212,178,106,.12);font-family:var(--fe)}
-[data-skin=fantasy] .show,[data-skin=fantasy] .qwrap,[data-skin=fantasy] .board,[data-skin=fantasy] .banner{border:1.5px solid var(--gold);box-shadow:0 16px 40px rgba(11,26,46,.14),inset 0 0 0 4px var(--surface),inset 0 0 0 5px rgba(212,178,106,.45)}
-[data-skin=fantasy] .chip2[aria-pressed=true]{background:var(--head);border-color:var(--head)}
-[data-skin=fantasy] .th,[data-skin=fantasy] .dx{border-color:var(--bg3)}
-[data-skin=fantasy] .recruit{background:linear-gradient(180deg,#e9e3d2,var(--bg) 70%)}
-[data-skin=fantasy] .bart{background:linear-gradient(120deg,#0b1529,#1d3557 55%,#3d6a86)}
-[data-skin=fantasy] .guide{background:linear-gradient(180deg,var(--bg),var(--bg2))}
-[data-skin=fantasy] .qhead{background:linear-gradient(90deg,var(--berry),var(--deep2))}
-[data-skin=fantasy] .q .no{background:var(--goldpale);color:var(--gold3);border:1px solid var(--gold)}
-[data-skin=fantasy] .btab[aria-selected=true]{box-shadow:-3px 0 0 var(--gold)}
-[data-skin=fantasy] .mav{border-color:var(--gold)}
-[data-skin=fantasy] .mbub{border-color:var(--gold)}
-[data-skin=fantasy] #gacha{background:radial-gradient(circle at 50% 45%,#1d3557,#050a14 72%)}
-[data-skin=fantasy] .toast{border-color:var(--gold)}
-
-/* =====================================================================
-   主題：夜間霓虹（neon）
-   ===================================================================== */
-:root[data-skin=neon]{color-scheme:dark;
---pk:#ff2e93;--pk2:#ff6ec7;--pk3:#ff4fb0;--berry:#0b0614;--deep2:#1b0f2e;--deep3:#050208;--shadow:#000;
---sakura:#2a1640;--lav:#9b6bff;--lavpale:#1e1235;--ice:#3ef0ff;--gray:#6f6a80;
---gold:#3ef0ff;--gold2:#8ff7ff;--gold3:#1fb8c7;--goldpale:#0f2a33;--pkpale:#2a0f22;
---ink:#f3e9ff;--head:#ffffff;--soft:#b8abcf;--bg:#0d0817;--bg2:#140b22;--bg3:#1c1030;--surface:#170e28;--on:#fff;--ondeep:#f3e9ff;--ondeep2:#b8abcf;
---fe:Orbitron,sans-serif;--sk:1.5;--rc:0px;
---fx1:#ff2e93;--fx2:#3ef0ff;--fx3:#9b6bff;--fx4:#ffe14d;--fxshape:pixel}
-[data-skin=neon] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
-[data-skin=neon] h1,[data-skin=neon] h2,[data-skin=neon] .disp{font-family:var(--fb);font-weight:900;letter-spacing:.02em}
-[data-skin=neon] .shd h2,[data-skin=neon] .tagline h1,[data-skin=neon] .fin h2{text-shadow:0 0 6px var(--pk),0 0 22px color-mix(in srgb,var(--pk) 70%,transparent)}
-[data-skin=neon] .shd>small{color:var(--gold);text-shadow:0 0 8px var(--gold);animation:flick 5s infinite}
-@keyframes flick{0%,92%,96%,100%{opacity:1}93%,95%{opacity:.3}}
-[data-skin=neon] .shd .bgw{color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--pk) 25%,transparent)}
-[data-skin=neon] #load{background:radial-gradient(circle at 50% 40%,#1b0f2e,#05020a 70%)}
-[data-skin=neon] .bar{background:#05020a;box-shadow:0 0 12px var(--pk)}
-[data-skin=neon] .tap{text-shadow:0 0 12px var(--pk)}
-/* hero：霓虹街景＋透視網格 */
-[data-skin=neon] .hero{background:linear-gradient(180deg,#05020a 0%,#140a26 55%,#2a0f3a 100%)}
-[data-skin=neon] .hero .ht{inset:55% -20% -10%;background-image:linear-gradient(rgba(62,240,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(62,240,255,.35) 1px,transparent 1px);background-size:56px 56px;transform:perspective(420px) rotateX(62deg);transform-origin:50% 0;mask:linear-gradient(transparent,#000 40%);animation:gridrun 3s linear infinite}
-@keyframes gridrun{to{background-position:0 56px}}
-[data-skin=neon] .band1{top:64%;height:15%;background:transparent;border-block:2px solid var(--pk);box-shadow:0 0 18px var(--pk),inset 0 0 18px color-mix(in srgb,var(--pk) 60%,transparent);opacity:1}
-[data-skin=neon] .band1::after{color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--pk) 55%,transparent)}
-[data-skin=neon] .band2{top:84%;height:3px;background:var(--gold);box-shadow:0 0 14px var(--gold)}
-[data-skin=neon] .tagline h1{color:#fff}
-[data-skin=neon] .info p{color:var(--soft)}
-[data-skin=neon] .info .logo{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--pk) 80%,transparent));animation:glitch 6s infinite}
-@keyframes glitch{0%,93%,100%{transform:none;filter:drop-shadow(0 0 10px #ff2e93)}94%{transform:translate(-4px,1px) skewX(-6deg);filter:drop-shadow(-3px 0 0 #3ef0ff) drop-shadow(3px 0 0 #ff2e93)}95%{transform:translate(3px,-1px);filter:drop-shadow(3px 0 0 #3ef0ff) drop-shadow(-3px 0 0 #ff2e93)}96%{transform:none}}
-[data-skin=neon] #xk{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 18px color-mix(in srgb,var(--pk) 70%,transparent))}
-[data-skin=neon] .halo{filter:drop-shadow(0 0 10px var(--gold))}
-[data-skin=neon] .pin{background:#05020a;color:var(--ink);border-color:var(--gold);box-shadow:0 0 10px var(--gold)}
-[data-skin=neon] .pin b{color:var(--pk)}
-[data-skin=neon] .chip{background:rgba(5,2,10,.7);color:var(--ink)}
-/* HUD */
-[data-skin=neon] .brand,[data-skin=neon] .menu{background:rgba(5,2,10,.75)}
-[data-skin=neon] .brand span,[data-skin=neon] .menu a{color:var(--ink)}
-[data-skin=neon] .menu a small{color:var(--gold)}
-[data-skin=neon] .menu a:hover,[data-skin=neon] .menu a.act{background:var(--pk);color:#fff;box-shadow:0 0 16px var(--pk)}
-[data-skin=neon] .ib{background:rgba(5,2,10,.75);border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px color-mix(in srgb,var(--gold) 60%,transparent)}
-[data-skin=neon] .ib:hover{background:var(--gold);color:#05020a}
-[data-skin=neon] .menu.open{background:rgba(5,2,10,.96)}
-/* 按鈕與面板：霓虹邊光 */
-[data-skin=neon] .cta.pri,[data-skin=neon] .btn.pri,[data-skin=neon] .dc,[data-skin=neon] .pull.ten{background:linear-gradient(100deg,var(--pk),#b026ff);color:#fff}
-[data-skin=neon] .cta.sec,[data-skin=neon] .btn.sec,[data-skin=neon] .pull{background:rgba(62,240,255,.08);color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
-[data-skin=neon] .btn.gold,[data-skin=neon] .tab[aria-selected=true]{background:var(--gold);color:#05020a}
-[data-skin=neon] .dlg{background:rgba(8,4,16,.88);border-color:var(--gold);box-shadow:0 0 24px color-mix(in srgb,var(--gold) 45%,transparent)}
-[data-skin=neon] .dlg::before{border-color:color-mix(in srgb,var(--pk) 50%,transparent)}
-[data-skin=neon] .nm b{color:var(--pk);text-shadow:0 0 8px var(--pk)}
-[data-skin=neon] .show,[data-skin=neon] .qwrap,[data-skin=neon] .board,[data-skin=neon] .banner,[data-skin=neon] .bx{border-color:var(--pk);box-shadow:0 0 0 1px var(--pk),0 0 30px color-mix(in srgb,var(--pk) 35%,transparent)}
-[data-skin=neon] .th,[data-skin=neon] .dx{border-color:#3a2457}
-[data-skin=neon] .th[aria-current=true]{box-shadow:0 0 0 2px var(--gold),0 0 20px var(--gold)}
-[data-skin=neon] .chip2{background:var(--surface);border-color:#3a2457;color:var(--ink)}
-[data-skin=neon] .chip2[aria-pressed=true]{background:var(--pk);border-color:var(--pk);box-shadow:0 0 12px var(--pk)}
-[data-skin=neon] input[type=search],[data-skin=neon] select{border-color:#3a2457}
-[data-skin=neon] #members,[data-skin=neon] .notice{background-color:var(--bg);background-image:linear-gradient(rgba(155,107,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(155,107,255,.07) 1px,transparent 1px);background-size:40px 40px}
-[data-skin=neon] .recruit{background:linear-gradient(180deg,#140b22,var(--bg) 70%)}
-[data-skin=neon] .bart{background:linear-gradient(120deg,#05020a,#2a0f3a 55%,#ff2e93)}
-[data-skin=neon] .guide{background:linear-gradient(180deg,var(--bg),#140b22)}
-[data-skin=neon] .shop{background:radial-gradient(ellipse at 50% 0,#2a0f3a 0,#05020a 65%)}
-[data-skin=neon] .foot{background:#05020a}
-[data-skin=neon] .fbar img{background:#fff}
-[data-skin=neon] .qhead{background:#05020a;border-bottom:2px solid var(--pk)}
-[data-skin=neon] .q .no{background:var(--sakura);color:var(--pk)}
-[data-skin=neon] .q.done .no{background:var(--gold);color:#05020a}
-[data-skin=neon] .rules li::before{color:var(--gold)}
-[data-skin=neon] .btab[aria-selected=true]{background:var(--surface);box-shadow:-3px 0 0 var(--pk)}
-[data-skin=neon] .btabs{background:#0d0817}
-[data-skin=neon] .mav{border-color:var(--gold);box-shadow:0 0 16px var(--gold)}
-[data-skin=neon] .mbub{background:#0d0817;border-color:var(--gold)}
-[data-skin=neon] .toast{background:#05020a;border-color:var(--pk);box-shadow:0 0 18px var(--pk)}
-[data-skin=neon] #gacha{background:radial-gradient(circle at 50% 45%,#2a0f3a,#030106 72%)}
-[data-skin=neon] .portrait .st,[data-skin=neon] .th .st{background:#05020a;color:var(--ink)}
-[data-skin=neon] .face,[data-skin=neon] .mav{background:#2a1640}
-@media(max-width:960px){[data-skin=fantasy] .hero::after{background:linear-gradient(transparent,rgba(11,21,41,.85) 55%)}[data-skin=fantasy] .tagline h1{text-shadow:0 0 12px #0b1529}
-[data-skin=neon] .hero::after{background:linear-gradient(transparent,rgba(5,2,10,.88) 55%)}}
 </style>
 </head>
 <body class="locked">
@@ -970,25 +800,15 @@ details p{margin:0 0 14px 32px;color:var(--soft);animation:fadeUp .35s both}
 <dialog id="buy" aria-label="購買確認"><div class="bx" id="bx"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const A='assets/';
-const FACES={shy:'xk-shy-side.webp',shyF:'xk-shy-front.webp',wow:'xk-surprised.webp',corn:'xk-popcorn.webp',cry:'xk-cry.webp',bored:'xk-bored.webp',pout:'xk-chibi-pout.webp'};
+const {DC,SVC,GAMES,P,ST,STEPS,RULES,FAQ,ITEMS,FACES,TIPS,LINES,POKE,IDLE,MATE,MTALK,store,esc,avatar,orderText,gacha}=ECHO;
 const PRELOAD=['xk-full.webp','logo-echo.webp',...Object.values(FACES)];
-const TIPS=['小提示：點一下依小可，她會跟你說話。','小提示：所有下單都在 Discord 由機器人處理。','小提示：招募抽到的陪陪會收進你的圖鑑。','依小可：……載入很慢的話不是我的錯喔。','小提示：右上角可以開關音效。'];
-const h=new Date().getHours();
-const hello=h<5?'這麼晚還沒睡？……剛好，我也是夜貓子。':h<11?'早安。……我還沒睡醒，你先自己逛逛。':h<18?'午安～今天也想找人一起打遊戲嗎？':'晚安。晚上才是開黑的時間喵。';
-const LINES=[
- ['shy','……你、你好。我是依小可，依可工作室的看板娘。才不是特地在這裡等你喔。'],
- ['shyF',hello],
- ['bored','下單、詢問、付款都要去 Discord，由機器人處理。……說明我只講一次。'],
- ['corn','你慢慢挑陪陪，我在旁邊吃爆米花看戲。'],
- ['shyF','招募那邊可以抽陪陪喔……抽到誰都要好好珍惜。'],
-];
-const POKE=[['wow','欸！？不、不要突然戳我啦！'],['pout','哼……再戳我就要收費了。'],['wow','喵！！你是故意的吧！'],['cry','嗚嗚……都被你戳出眼淚了啦……'],['shy','……好啦，只能再戳一下下。']];
-const IDLE=['corn','……你是不是睡著了？那我繼續看戲囉。'];
 
 /* ---- audio (synth, no files) ---- */
 let ac=null,soundOn=false;
@@ -1081,48 +901,12 @@ if(!RM){
 }
 
 /* ===================== STEP 2: sections ===================== */
-const DC='https://discord.gg/BkwYcdhCSN';
-const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SVC={
- '特戰英豪':{p:300,u:'小時',d:'5v5 戰術射擊，排位、一般都可以',ic:'VAL',cat:'game'},
- '英雄聯盟':{p:300,u:'小時',name:'英雄聯盟 峽谷／ARAM',d:'召喚峽谷或隨機單中 ARAM',ic:'LoL',cat:'game'},
- '聯盟戰棋':{p:280,u:'小時',name:'聯盟戰棋 TFT',d:'一起研究陣容、輕鬆下棋',ic:'TFT',cat:'game'},
- 'Apex':{p:300,u:'小時',name:'Apex 英雄',d:'大逃殺組隊，報點、救人包辦',ic:'APX',cat:'game'},
- '三角洲行動':{p:300,u:'小時',d:'戰術射擊，烽火地帶、全面戰場',ic:'DF',cat:'game'},
- '其他遊戲':{p:280,u:'小時',d:'工作室有開放的其他遊戲，請先在 Discord 確認',ic:'+',cat:'game'},
- '語聊':{p:200,u:'半小時',name:'語音聊天',d:'不玩遊戲，單純聊天陪伴',ic:'♥',cat:'voice'},
- '唱歌':{p:100,u:'首',d:'點歌、生日歌、睡前歌都可以',ic:'♪',cat:'voice'}
-};
-const GAMES=['特戰英豪','英雄聯盟','聯盟戰棋','Apex','三角洲行動','語聊','唱歌'];
-const P=[
- {n:'小柚',g:'女',v:'甜妹音',games:['英雄聯盟','聯盟戰棋','語聊'],s:'on',r:5,rank:'英雄聯盟 鑽石',hue:'#ff9cc6',t:'笑點很低的輔助控，ARAM 也會一直誇你打得好。',time:'每天 20:00–02:00'},
- {n:'阿澈',g:'男',v:'少年音',games:['特戰英豪','Apex','三角洲行動'],s:'on',r:5,rank:'特戰英豪 超凡',hue:'#a9c4ff',t:'槍法穩、報點清楚，想上分找我。',time:'平日 21:00 後'},
- {n:'奶糖',g:'女',v:'軟萌音',games:['聯盟戰棋','語聊','唱歌'],s:'busy',r:4,rank:'聯盟戰棋 大師',hue:'#ffd9a0',t:'喜歡慢慢下棋跟睡前聊天，不趕路。',time:'週末全天'},
- {n:'星野',g:'男',v:'低音炮',games:['英雄聯盟','特戰英豪','語聊'],s:'on',r:5,rank:'英雄聯盟 大師',hue:'#c9b8f0',t:'聲音很好睡，打野帶飛也可以。',time:'每天 22:00–04:00'},
- {n:'布丁',g:'女',v:'元氣音',games:['Apex','三角洲行動','英雄聯盟'],s:'off',r:4,rank:'Apex 白金',hue:'#ffc48a',t:'很吵但很開心，輸了也會逗你笑。',time:'週二、四、六'},
- {n:'夜貓',g:'女',v:'御姐音',games:['特戰英豪','三角洲行動','語聊'],s:'on',r:5,rank:'特戰英豪 神話',hue:'#bfe0f5',t:'冷靜指揮型，深夜場專屬。',time:'每天 00:00–06:00'},
- {n:'檸檬',g:'男',v:'溫柔音',games:['聯盟戰棋','英雄聯盟'],s:'busy',r:4,rank:'聯盟戰棋 鑽石',hue:'#d8f0a0',t:'新手友善，不會的都可以慢慢教。',time:'平日 19:00–23:00'},
- {n:'栗子',g:'女',v:'奶音',games:['英雄聯盟','唱歌','語聊'],s:'on',r:4,rank:'英雄聯盟 黃金',hue:'#ffb3b3',t:'會唱歌也會講故事，陪你到想睡為止。',time:'每天 21:00–01:00'}
-];
-const ST={on:['在線','#2fd17a'],busy:['陪玩中','#ffb020'],off:['休息中','#a8a8b4']};
 const RAR={5:['SSR','linear-gradient(160deg,var(--goldpale),var(--gold) 60%,var(--pk))','var(--gold)'],4:['SR','linear-gradient(160deg,var(--lavpale),var(--lav) 60%,var(--pk))','var(--lav)']};
-const STEPS=[
- ['加入 Discord','點連結加入依可伺服器，先看一下公告。','依小可好感度 +10',{href:DC,label:'前往 Discord',ext:1}],
- ['挑選陪陪','在陪陪名冊看介紹，複製想要的下單資訊。','依小可好感度 +10',{href:'#members',label:'看陪陪名冊'}],
- ['跟機器人下單','到下單頻道使用機器人，填寫陪陪、項目與時段。','依小可好感度 +10'],
- ['確認並付款','機器人會給你確認單與付款方式，完成後通知陪陪。','依小可好感度 +10'],
- ['開始開黑','陪陪會在約定時間進語音房找你。','依小可好感度 +20、稱號「依可新人」']
-];
-const RULES=['預約時間到後 10 分鐘內未進語音房，以開始計時處理。','請互相尊重，禁止騷擾、辱罵或要求違規內容。','陪陪有權拒絕不舒服的要求，並可隨時結束服務。','不提供代練、外掛或任何違反遊戲規範的服務。','付款完成並經機器人確認後，才算預約成功。','未滿 18 歲請在家長同意下使用服務。'];
-const FAQ=[['目前支援哪些遊戲？','特戰英豪、英雄聯盟（峽谷／ARAM）、聯盟戰棋 TFT、Apex、三角洲行動，以及語聊和唱歌。沒有列入的遊戲暫時不支援陪玩。'],['為什麼網站不能直接下單？','所有訂單都由 Discord 機器人統一處理，方便確認時段、付款與客服，紀錄也都會留在你的 Discord 裡。'],['可以先跟陪陪聊聊再決定嗎？','可以，在 Discord 透過機器人開詢問單就好，客服或陪陪會回覆你。'],['可以取消或改時間嗎？','開始前 2 小時通知可免費改期一次；臨時取消請依 Discord 公告的退款規則處理。'],['付款方式有哪些？','付款方式由 Discord 機器人在確認訂單時提供，以伺服器公告為準。'],['想加入成為陪陪？','歡迎！在 Discord 的招募頻道填寫申請，我們會盡快聯絡你。']];
-
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400)};
 const copy=(txt,ok)=>{const done=()=>{toast(ok);sfx.start()};if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done,()=>toast('無法自動複製，請手動選取文字'));else toast('無法自動複製，請手動選取文字')};
 document.querySelectorAll('#onlineCount,#online').forEach(el=>el.textContent=`${P.filter(c=>c.s==='on').length} 位陪陪在線（示範）`);
 
 /* placeholder cat avatar in the new palette */
-const avatar=(c,id,bare)=>`<svg viewBox="0 0 200 200" aria-hidden="true">${bare?'':`<defs><pattern id="pd${id}" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.5" fill="#e4448c" opacity=".22"/></pattern></defs><rect width="200" height="200" fill="${c.hue}"/><rect width="200" height="200" fill="url(#pd${id})"/>`}<g transform="translate(100 118)"><path d="M-50-24-43-74-12-48ZM50-24 43-74 12-48Z" fill="#fff" stroke="#3a1027" stroke-width="4" stroke-linejoin="round"/><path d="M-44-32-40-62-22-46ZM44-32 40-62 22-46Z" fill="#ffc2dc"/><ellipse rx="58" ry="52" fill="#fff" stroke="#3a1027" stroke-width="4"/><ellipse cx="-21" cy="-2" rx="6.5" ry="9" fill="#3a1027"/><ellipse cx="21" cy="-2" rx="6.5" ry="9" fill="#3a1027"/><circle cx="-19" cy="-6" r="2.4" fill="#fff"/><circle cx="23" cy="-6" r="2.4" fill="#fff"/><ellipse cx="-36" cy="14" rx="10" ry="5.5" fill="#ff7fb6" opacity=".5"/><ellipse cx="36" cy="14" rx="10" ry="5.5" fill="#ff7fb6" opacity=".5"/><path d="M-8 13q4 5 8 0q4 5 8 0" fill="none" stroke="#3a1027" stroke-width="3" stroke-linecap="round"/>${c.g==='女'?'<g transform="translate(30 -50) rotate(18)"><path d="M0 0-18-10-18 10ZM0 0 18-10 18 10Z" fill="#c9b8f0" stroke="#3a1027" stroke-width="3" stroke-linejoin="round"/><circle r="4.5" fill="#c9b8f0" stroke="#3a1027" stroke-width="3"/></g>':'<path d="M34-66l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f2c66d" stroke="#3a1027" stroke-width="2.5" stroke-linejoin="round"/>'}</g></svg>`;
 
 /* ---- members ---- */
 let favs=store.get('echoFav',[]),game='全部',cur=0,selGame={};
@@ -1140,7 +924,6 @@ function thumbs(){
   $('#thumbs').innerHTML=L.length?L.map(({c,i},k)=>`<button class="th" style="--i:${k}" data-pick="${i}" aria-current="${i===cur}" aria-label="${esc(c.n)}，${RAR[c.r][0]}，${ST[c.s][0]}"><div class="ta">${avatar(c,'t'+i)}</div><span class="st"><i style="background:${ST[c.s][1]}"></i>${ST[c.s][0]}</span>${favs.includes(c.n)?'<span class="hf">♥</span>':''}<div class="tn">${esc(c.n)}<span class="stars">${stars(c.r)}</span></div><div class="rb" style="background:${RAR[c.r][2]}"></div></button>`).join('')
   :`<div class="empty"><img src="assets/xk-cry.webp" alt="">${$('#sort').value==='fav'?'還沒有收藏的陪陪……按愛心收藏吧。':'找不到符合條件的陪陪，換個遊戲或關鍵字試試。'}</div>`;
 }
-const orderText=(c,g)=>`【依可陪玩 下單】陪陪：${c.n}｜項目：${g}｜時段：（請填寫）｜數量：1`;
 function show(i,anim=true){
   cur=i;const c=P[i],g=selGame[i]||c.games[0],v=SVC[g],R=RAR[c.r];
   const el=$('#show');
@@ -1163,7 +946,7 @@ let tab='game',buyK=null,qty=1;
 function items(){
   $('#items').innerHTML=Object.entries(SVC).filter(([,v])=>v.cat===tab).map(([k,v],n)=>`<button class="item" style="--i:${n}" data-buy="${esc(k)}"><span class="tagx">${v.cat==='game'?'GAME':'VOICE'}</span><span class="ic">${esc(v.ic)}</span><h3>${esc(v.name||k)}</h3><p>${esc(v.d)}</p><span class="pr"><b>NT$${v.p}<small>／${v.u}</small></b><span>選購</span></span></button>`).join('');
 }
-const buyText=()=>{const v=SVC[buyK];return `【依可陪玩 下單】項目：${buyK}｜數量：${qty} ${v.u==='首'?'首':v.u==='半小時'?'個半小時':'小時'}｜陪陪：（可不指定）｜時段：（請填寫）`};
+const buyText=()=>ECHO.buyText(buyK,qty);
 function buyRender(){const v=SVC[buyK],unit=v.u==='首'?'首':v.u==='半小時'?'× 半小時':'小時';
   $('#bx').innerHTML=`<button class="x" data-close aria-label="關閉">×</button><div class="hd"><span class="ic">${esc(v.ic)}</span><div><h3>${esc(v.name||buyK)}</h3><small>NT$${v.p}／${v.u}</small></div></div>
   <div class="qty"><span>數量</span><div class="step"><button data-q="-1" aria-label="減少">−</button><output id="qo">${qty} ${unit}</output><button data-q="1" aria-label="增加">＋</button></div></div>
@@ -1243,10 +1026,9 @@ $('#startMute').addEventListener('click',()=>setBgm(false));
 document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend().catch(()=>{});else ac.resume().catch(()=>{})});
 
 /* ---- gacha ---- */
-const ITEMS=[{n:'依小可的爆米花',img:'xk-popcorn.webp',d:'看戲必備。……才不分你吃。'},{n:'依小可的眼淚',img:'xk-cry.webp',d:'沒抽到陪陪的時候，她會陪你一起哭。'},{n:'嘟嘴貼紙',img:'xk-chibi-pout.webp',d:'依小可的 Q 版貼紙一張，生氣中。'},{n:'害羞的視線',img:'xk-shy-side.webp',d:'依小可偷偷看了你一眼。'}];
-let G=store.get('xkGacha',null)||{star:3200,pity:0,total:0,dex:[],log:[]};
-const gSave=()=>store.set('xkGacha',G);
-const COST=160;
+const G=gacha.G;
+const gSave=()=>gacha.save();
+const COST=gacha.COST;
 function gPaint(){
   $('#gStar').textContent=G.star;$('#gPity').textContent=30-G.pity;
   document.querySelectorAll('[data-pull]').forEach(b=>b.disabled=G.star<COST*+b.dataset.pull);
@@ -1256,16 +1038,6 @@ function gPaint(){
   $('#dexDone').hidden=got<P.length;
   $('#glog').innerHTML=G.log.length?G.log.slice(0,30).map(l=>`<li class="r${l.r}"><span>${l.r===3?'R':RAR[l.r][0]}・${esc(l.n)}</span><time>${esc(l.t)}</time></li>`).join(''):'<li class="empty">還沒有招募紀錄。</li>';
 }
-function roll(guarantee4){
-  G.pity++;G.total++;
-  let r;const x=Math.random();
-  if(G.pity>=30||x<.06)r=5;else if(x<.40||guarantee4)r=4;else r=3;
-  if(r===5)G.pity=0;
-  if(r===3){const it=ITEMS[Math.floor(Math.random()*ITEMS.length)];return{r,item:it,n:it.n}}
-  const pool=P.map((c,i)=>({c,i})).filter(o=>o.c.r===r);const o=pool[Math.floor(Math.random()*pool.length)];
-  const isNew=!G.dex.includes(o.c.n);if(isNew)G.dex.push(o.c.n);
-  return{r,i:o.i,c:o.c,n:o.c.n,isNew};
-}
 const backSvg='<svg viewBox="-50 -50 100 100"><g fill="none" style="stroke:var(--gold)" stroke-width="1.5"><circle r="44"/><circle r="34" stroke-dasharray="2 3"/><polygon points="0,-44 38,22 -38,22"/><polygon points="0,44 38,-22 -38,-22"/></g><path d="M0-12l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" style="fill:var(--pk2)"/></svg>';
 let res=[],flipQ=[],gTimers=[];
 function cardHTML(o,k){
@@ -1273,11 +1045,7 @@ function cardHTML(o,k){
   return `<div class="gc r${o.r}" data-gk="${k}" tabindex="0" role="button" aria-label="翻開第 ${k+1} 張"><div class="in2"><div class="bk">${backSvg}<b>ECHO</b></div><div class="ft">${front}<span class="rk">${o.r===3?'R':RAR[o.r][0]}</span>${o.isNew?'<span class="new">NEW</span>':''}<div class="meta"><b>${esc(o.n)}</b><span class="stars">${stars(o.r)}</span></div></div></div></div>`;
 }
 function pull(n){
-  if(G.star<COST*n)return;
-  G.star-=COST*n;res=[];
-  for(let k=0;k<n;k++)res.push(roll(n===10&&k===9&&!res.some(o=>o.r>=4)));
-  const now=new Date(),ts=`${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-  res.slice().reverse().forEach(o=>G.log.unshift({r:o.r,n:o.n,t:ts}));G.log=G.log.slice(0,60);gSave();gPaint();
+  const r0=gacha.pull(n);if(!r0)return;res=r0;gPaint();
   const top=Math.max(...res.map(o=>o.r));
   const ov=$('#gacha'),st=$('#gstage');
   ov.hidden=false;document.body.classList.add('locked');$('#mate').classList.add('off');
@@ -1325,7 +1093,7 @@ $('#gClose').addEventListener('click',closeG);
 $('#gres').addEventListener('click',e=>{const c=e.target.closest('.gc');if(c){gTimers.forEach(clearTimeout);flipCard(c);if(res.length>1)gTimers.push(setTimeout(autoFlip,600))}});
 $('#gres').addEventListener('keydown',e=>{const c=e.target.closest('.gc');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flipCard(c)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#gacha').hidden&&!$('#gClose').hidden)closeG()});
-$('#beg').addEventListener('click',()=>{G.star+=1600;gSave();gPaint();sfx.start();mateSay(['shy','……拿去啦，1600 星光。不要跟別人說是我給的喔。'],5000,true)});
+$('#beg').addEventListener('click',()=>{gacha.beg();gPaint();sfx.start();mateSay(['shy','……拿去啦，1600 星光。不要跟別人說是我給的喔。'],5000,true)});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.pull)pull(+t.dataset.pull);
   else if(t.dataset.gt){document.querySelectorAll('.gtab').forEach(b=>b.setAttribute('aria-selected',b===t));$('#gp-dex').hidden=t.dataset.gt!=='dex';$('#gp-log').hidden=t.dataset.gt!=='log'}
@@ -1339,8 +1107,6 @@ Object.assign(sfx,{
 });
 
 /* ---- assistant 依小可 ---- */
-const MATE={members:['shyF','這些都是依可的陪陪……要好好挑喔。'],recruit:['corn','要抽嗎？抽到金色的話……我會小小驚訝一下。'],shop:['bored','價格都寫清楚了，不會亂收費的啦。'],guide:['shyF','照著任務做就對了，很簡單吧？'],notice:['bored','須知要看完喔……我會檢查的。']};
-const MTALK=[['shy','……幹嘛一直點我。'],['pout','哼，我現在是小助手模式，很忙的。'],['wow','喵！嚇我一跳！'],['shyF','有不懂的地方，去 Discord 問就好了喔。'],['corn','我在看你逛網站，很有趣。']];
 const mate=$('#mate'),mbub=$('#mbub'),mtxt=$('#mtxt'),mimg=$('#mimg');let mT,mi=0,seen={},heroIn=true,mateMuted=false;
 function mateSay([f,text],ms=5000,force){
   if(mateMuted&&!force)return;
