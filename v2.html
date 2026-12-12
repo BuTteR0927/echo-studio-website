@@ -154,10 +154,25 @@ img{display:block;max-width:100%;height:auto}
 .next .grid b{display:block;font:400 22px Huninn;color:#fff}
 .next .grid small{font:600 11px Fredoka;letter-spacing:.16em;color:var(--gold)}
 
+/* desktop hero layout fix: keep both columns inside one screen */
+@media(min-width:961px){
+  .stagewrap{grid-template-rows:minmax(0,1fr);align-items:stretch}
+  .charcol{height:auto;align-self:stretch}
+  #xk{height:min(91svh,1080px)}
+  .info{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:80px 0 190px}
+  .info>*{flex:none}
+  .ctas{align-items:center}
+  .info .logo{width:auto;max-width:100%;height:clamp(140px,calc(100svh - 500px),338px);object-fit:contain;object-position:left center}
+  .dlg{left:auto;right:max(3vw,16px);width:min(560px,44vw)}
+  .ver{right:auto;left:max(3vw,16px)}
+}
+@media(min-width:961px) and (max-height:820px){.info p{display:none}}
+@media(min-width:961px) and (max-height:680px){.stat{display:none}.info{padding-bottom:170px}}
+
 /* ===== shared section ===== */
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-.sec{position:relative;padding:clamp(70px,9vw,120px) max(4vw,16px);overflow:hidden}
-.sec>*{max-width:1240px;margin-inline:auto}
+.sect{position:relative;padding:clamp(70px,9vw,120px) max(4vw,16px);overflow:hidden}
+.sect>*{max-width:1240px;margin-inline:auto}
 #members{background:#fff;background-image:radial-gradient(rgba(228,68,140,.12) 1.5px,transparent 1.8px);background-size:16px 16px}
 .shd{position:relative;text-align:center;margin-bottom:clamp(30px,4vw,48px);display:grid;justify-items:center;gap:8px}
 .shd .bgw{position:absolute;left:50%;top:50%;translate:-50% -62%;font:700 clamp(64px,13vw,170px)/1 Fredoka;color:rgba(228,68,140,.07);white-space:nowrap;pointer-events:none;z-index:-1}
@@ -509,7 +524,7 @@ details p{margin:0 0 14px 32px;color:var(--soft);animation:fadeUp .35s both}
 </main>
 
 <!-- ===== MEMBERS ===== -->
-<section class="sec" id="members">
+<section class="sect" id="members">
   <div class="shd"><span class="bgw">MEMBERS</span><small class="en">MEMBERS</small><h2>陪陪名冊</h2><p>點名冊裡的陪陪看詳細檔案。選好想玩的項目，複製下單資訊貼到 Discord 就好。</p></div>
   <div class="roster">
     <article class="show" id="show" aria-live="polite"></article>
@@ -528,7 +543,7 @@ details p{margin:0 0 14px 32px;color:var(--soft);animation:fadeUp .35s both}
 </section>
 
 <!-- ===== SHOP ===== -->
-<section class="sec shop" id="shop">
+<section class="sect shop" id="shop">
   <div class="shd"><span class="bgw">SHOP</span><small class="en">SHOP</small><h2>商店</h2><p>所有陪陪統一價格，單位為新台幣。選好商品可以算好總價，再把下單資訊帶去 Discord。</p></div>
   <div class="tabs" role="tablist" aria-label="商品分類">
     <button role="tab" class="tab" data-tab="game" aria-selected="true">遊戲陪玩</button>
@@ -539,7 +554,7 @@ details p{margin:0 0 14px 32px;color:var(--soft);animation:fadeUp .35s both}
 </section>
 
 <!-- ===== GUIDE ===== -->
-<section class="sec guide" id="guide">
+<section class="sect guide" id="guide">
   <div class="shd"><span class="bgw">GUIDE</span><small class="en">BEGINNER QUESTS</small><h2>新手任務</h2><p>網站只負責展示，預約、詢問、付款都在 Discord 由機器人處理。照著任務做，五步就能開黑。</p></div>
   <div class="qwrap">
     <div class="qhead">
@@ -552,7 +567,7 @@ details p{margin:0 0 14px 32px;color:var(--soft);animation:fadeUp .35s both}
 </section>
 
 <!-- ===== NOTICE ===== -->
-<section class="sec notice" id="notice">
+<section class="sect notice" id="notice">
   <div class="shd"><span class="bgw">NOTICE</span><small class="en">NOTICE</small><h2>公告</h2><p>陪玩須知和常見問題都在這裡，下單前看一下喔。</p></div>
   <div class="board">
     <div class="btabs" role="tablist" aria-label="公告分類">
