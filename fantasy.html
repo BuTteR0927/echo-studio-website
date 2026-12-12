@@ -46,7 +46,7 @@ a{color:inherit}
 svg.i{width:1em;height:1em}
 
 /* ---- section frame: one screen each on desktop ---- */
-.sec{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
+.sec{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;overflow:clip}
 @media(min-width:1000px) and (min-height:640px){
   html{scroll-snap-type:y mandatory}
   .sec{height:100vh;height:100svh;scroll-snap-align:start}
@@ -226,6 +226,9 @@ svg.i{width:1em;height:1em}
 .pst{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:4px 16px;border-radius:999px;background:rgba(10,20,38,.85);box-shadow:inset 0 0 0 1px var(--gold);font-size:13px;white-space:nowrap}
 .pst i{width:8px;height:8px;border-radius:50%}
 .panel{grid-column:3;grid-row:1/3;align-self:center;z-index:1;padding:28px 28px 24px;background:linear-gradient(180deg,rgba(15,31,58,.82),rgba(10,20,38,.88));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(216,180,106,.45);box-shadow:inset 0 0 0 5px rgba(10,20,38,.5),inset 0 0 0 6px rgba(216,180,106,.18),0 20px 50px rgba(0,0,0,.35)}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pgr{display:flex;align-items:center;gap:10px;font-family:var(--fe);font-size:13px;color:rgba(245,239,224,.7);letter-spacing:.1em}
+.pgr b{color:var(--gold2);font-weight:700}
 .pstars{margin:0;color:var(--gold);letter-spacing:.2em;font-size:18px;text-shadow:0 0 10px rgba(216,180,106,.6)}
 .panel h3{margin:0;font-family:var(--fs);font-weight:900;font-size:clamp(34px,3.2vw,48px);letter-spacing:.14em;line-height:1.2}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
@@ -248,6 +251,7 @@ svg.i{width:1em;height:1em}
 .strip{grid-column:2/4;grid-row:3;display:flex;align-items:center;gap:10px;z-index:1;min-width:0}
 .thumbs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:8px 4px;flex:1;min-width:0}
 .thumbs::-webkit-scrollbar{display:none}
+.thumbs>:first-child{margin-left:auto}.thumbs>:last-child{margin-right:auto}
 .th{position:relative;flex:none;width:78px;height:96px;border-radius:40px 40px 6px 6px;overflow:hidden;background:linear-gradient(180deg,var(--deep2),var(--b)) ;box-shadow:inset 0 0 0 1px rgba(216,180,106,.35);transition:transform .3s var(--ease),box-shadow .3s}
 .th.r5{--b:var(--r5a)}.th.r4{--b:var(--r4a)}
 .th .ta{position:absolute;inset:4px 4px 22px;display:block}
@@ -258,6 +262,7 @@ svg.i{width:1em;height:1em}
 .th[aria-current=true]{box-shadow:inset 0 0 0 2px var(--gold2),0 0 18px rgba(240,220,170,.45);transform:translateY(-6px)}
 .sa{width:38px;height:38px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold2);font-size:22px;line-height:1;display:grid;place-items:center;transition:.2s}
 .sa:hover{background:var(--gold);color:var(--ink)}
+.sa.rnav{display:none}
 .empty{margin:0;padding:30px 10px;color:rgba(245,239,224,.6);font-family:var(--fs)}
 .sw{animation:swin .7s var(--ease)}
 @keyframes swin{from{opacity:0;transform:translateX(40px);filter:blur(10px)}}
@@ -488,6 +493,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;transform:rotate(45de
 .nbody li::marker{color:var(--gold3);font-family:var(--fe)}
 .nsig{margin:24px 30px 0;text-align:right;font-size:13px;color:var(--soft);font-family:var(--fs)}
 .na.sw{animation:fade .5s var(--ease)}
+.nback{display:none;align-items:center;gap:6px;width:100%;padding:12px 18px;font-family:var(--fs);font-size:14px;color:var(--gold3);background:#e7dcc3;border-bottom:1px solid rgba(168,130,60,.3)}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}}
 
 /* ---- join + footer ---- */
@@ -566,16 +572,18 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;transform:rotate(45de
   .talk p{min-height:5em;font-size:15px}
   .chars{display:flex;flex-direction:column;gap:14px;padding:86px 16px 30px}
   .bigname{top:300px;font-size:30vw}
-  .cats{flex-direction:row;overflow-x:auto;margin:0;scrollbar-width:none;padding-bottom:2px}
+  .cats{flex-direction:row;overflow-x:auto;margin:0;align-self:stretch;min-width:0;scrollbar-width:none;padding-bottom:2px}
   .cats::-webkit-scrollbar{display:none}
   .cats button{flex:none;height:36px;padding:0 12px}
   .cats button[aria-pressed=true]{background:var(--gold2)}
-  .ring{width:min(300px,72vw)}
+  .ring{width:min(280px,64vw)}
+  .sa.rnav{display:grid;position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;font-size:24px;background:rgba(10,20,38,.75)}
+  .rnav.p{left:-14vw}.rnav.n{right:-14vw}
+  .pgr .sa{width:32px;height:32px;font-size:18px}
   .stage{padding:20px 0}
   .panel{padding:22px 18px}
   .strip{order:1;margin:0 -4px}
   .panel{order:2}
-  .strip .sa{display:none}
   .wish{display:flex;flex-direction:column;padding:86px 16px 30px}
   .whead{flex-wrap:wrap}
   .banner{width:100%;aspect-ratio:auto;grid-template-columns:1fr;min-height:420px}
@@ -609,9 +617,15 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;transform:rotate(45de
   .notice{padding:110px 12px 30px}
   .win{height:auto}
   .wb{grid-template-columns:1fr}
-  .nl{flex-direction:row;overflow-x:auto;padding:10px}
-  .nl h4{display:none}
-  .nl button{flex:none;max-width:220px}
+  .nl{overflow:visible;padding:14px 12px 18px}
+  .nl h4{margin-top:10px}
+  .nl button{padding:14px}
+  .nl button::after{content:'›';margin-left:auto;padding-left:8px;font-size:20px;color:var(--gold3)}
+  .nl button[aria-current=true]{box-shadow:inset 0 0 0 1px rgba(168,130,60,.2);font-weight:400}
+  .na{display:none;overflow:visible}
+  .wb.reading .nl{display:none}
+  .wb.reading .na{display:block}
+  .nback{display:flex}
   .peek{width:90px;right:14px}
   .nban img{display:none}
   .jin{grid-template-columns:1fr;padding:80px 20px 0;text-align:center;justify-items:center}
@@ -726,10 +740,11 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;transform:rotate(45de
       <text font-family="Cinzel,serif" font-size="5" letter-spacing="2.6" fill="#d8b46a" stroke="none" opacity=".8"><textPath href="#rp">✦ COMPANION ✦ 依可陪陪 ✦ COMPANION ✦ 依可陪陪 ✦ COMPANION ✦ 依可陪陪 ✦ COMPANION ✦ 依可陪陪 ✦</textPath></text></g>
       <g class="rspin" fill="#d8b46a"><path d="M0-104l3 5-3 5-3-5z"/><path d="M0 104l3-5-3-5-3 5z"/><path d="M-104 0l5 3 5-3-5-3z"/><path d="M104 0l-5 3-5-3 5-3z"/></g></svg>
     <div class="pf" id="pf"></div>
+    <button class="sa rnav p" data-step="-1" aria-label="上一位">‹</button><button class="sa rnav n" data-step="1" aria-label="下一位">›</button>
     <span class="pst" id="pst"></span>
   </div></div>
   <div class="panel orn rv" id="panel" style="--d:3"></div>
-  <div class="strip rv" style="--d:4"><button class="sa" data-step="-1" aria-label="上一位">‹</button><div class="thumbs" id="thumbs"></div><button class="sa" data-step="1" aria-label="下一位">›</button></div>
+  <div class="strip rv" style="--d:4"><div class="thumbs" id="thumbs"></div></div>
 </section>
 
 <section class="sec wish" id="recruit" aria-label="祈願">
@@ -784,7 +799,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;transform:rotate(45de
 <section class="sec notice" id="notice" aria-label="公告">
   <div class="win rv">
     <div class="wh"><h2>公告</h2><span class="en">NOTICE</span><img class="peek" src="assets/xk-bored.webp" alt="" width="512" height="512"></div>
-    <div class="wb"><nav class="nl" id="nl" aria-label="公告列表"></nav><article class="na" id="na" aria-live="polite"></article></div>
+    <div class="wb" id="wb"><nav class="nl" id="nl" aria-label="公告列表"></nav><article class="na" id="na" aria-live="polite"></article></div>
   </div>
 </section>
 
@@ -836,6 +851,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;transform:rotate(45de
 const E=ECHO,{DC,SVC,GAMES,P,ST,STEPS,RULES,FAQ,ITEMS,FACES,TIPS,LINES,POKE,IDLE,MATE,MTALK,store,esc,RM,avatar,orderText,buyText,gacha,au}=E;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const A='assets/';
+const MOB=matchMedia('(max-width:999px),(max-height:639px)');
 const av=(c,id,bare)=>avatar(c,id,bare,{ink:'#1a2333',dot:'#a8823c',blush:'#ff9fb8',ear:'#f6d2c4'});
 const RR={5:['五星','#f3d27a'],4:['四星','#c3a2ee'],3:['三星','#8cc0ea']};
 const stars=n=>'★'.repeat(n);
@@ -934,11 +950,11 @@ function list(){const o={on:0,busy:1,off:2};return P.map((c,i)=>({c,i})).filter(
 function thumbs(){const L=list();$('#thumbs').innerHTML=L.length?L.map(({c,i})=>`<button class="th r${c.r}" data-pick="${i}" aria-current="${i===cur}" aria-label="${esc(c.n)}，${RR[c.r][0]}，${ST[c.s][0]}"><span class="ta">${av(c,'t'+i,1)}</span><span class="tn">${esc(c.n)}</span><i class="sd" style="background:${ST[c.s][1]}"></i></button>`).join(''):`<p class="empty">${cat==='收藏'?'還沒有收藏的陪陪……按愛心收藏吧。':'這個項目目前沒有陪陪。'}</p>`}
 function swap(el){if(RM)return;el.classList.remove('sw');void el.offsetWidth;el.classList.add('sw')}
 function show(i,anim=true){
-  cur=i;const c=P[i],g=selGame[i]||c.games[0],v=SVC[g],sec=$('#members');
+  cur=i;const c=P[i],g=selGame[i]||c.games[0],v=SVC[g],sec=$('#members'),L=list(),pos=Math.max(0,L.findIndex(x=>x.i===i))+1;
   sec.style.setProperty('--hue',c.hue);sec.style.setProperty('--rc',RR[c.r][1]);
   $('#bigName').textContent=c.n;$('#pf').innerHTML=av(c,'s'+i,1);
   $('#pst').innerHTML=`<i style="background:${ST[c.s][1]}"></i>${ST[c.s][0]}`;
-  $('#panel').innerHTML=`<p class="pstars" aria-label="${RR[c.r][0]}">${stars(c.r)}</p><h3>${esc(c.n)}</h3>
+  $('#panel').innerHTML=`<div class="ptop"><p class="pstars" aria-label="${RR[c.r][0]}">${stars(c.r)}</p><div class="pgr"><button class="sa" data-step="-1" aria-label="上一位">‹</button><span><b>${pos}</b> / ${L.length}</span><button class="sa" data-step="1" aria-label="下一位">›</button></div></div><h3>${esc(c.n)}</h3>
   <ul class="tags"><li>${esc(c.g)}</li><li>${esc(c.v)}</li><li><i style="background:${ST[c.s][1]}"></i>${ST[c.s][0]}</li></ul>
   <p class="quote">${esc(c.t)}</p>
   <dl><dt>段位</dt><dd>${esc(c.rank)}</dd><dt>可約時段</dt><dd>${esc(c.time)}</dd></dl>
@@ -949,6 +965,8 @@ function show(i,anim=true){
   $$('.th').forEach(t=>t.setAttribute('aria-current',+t.dataset.pick===i));
 }
 function stepShow(d){const L=list();if(!L.length)return;let k=L.findIndex(x=>x.i===cur);k=k<0?0:(k+d+L.length)%L.length;show(L[k].i)}
+let tx0=null;$('#stage').addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
+$('#stage').addEventListener('touchend',e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(dx)>40)stepShow(dx<0?1:-1)});
 $('#stage').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')stepShow(-1);if(e.key==='ArrowRight')stepShow(1)});
 
 /* ---- shop ---- */
@@ -992,7 +1010,7 @@ function page(flip){
 const NOTES=[{k:'須知',t:'陪玩須知',en:'RULES',img:'xk-shy-side.webp',body:`<ol>${RULES.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`},...FAQ.map(([q,a])=>({k:'問答',t:q,en:'Q & A',img:'xk-popcorn.webp',body:`<p>${esc(a)}</p>`}))];
 let ni=0;
 function notes(){$('#nl').innerHTML='<h4>NOTICE ・ 須知</h4>'+NOTES.map((n,i)=>(i===1?'<h4>FAQ ・ 常見問題</h4>':'')+`<button data-n="${i}" aria-current="${i===ni}"><em class="${n.k==='須知'?'r':''}">${n.k}</em>${esc(n.t)}</button>`).join('')}
-function article(anim){const n=NOTES[ni];$('#na').innerHTML=`<div class="nban"><span class="en">${n.en}</span><h3>${esc(n.t)}</h3><img src="${A+n.img}" alt=""></div><div class="nbody">${n.body}</div><p class="nsig">依可陪玩工作室</p>`;$('#na').scrollTop=0;if(anim)swap($('#na'))}
+function article(anim){const n=NOTES[ni];$('#na').innerHTML=`<button class="nback" data-nback>‹ 返回公告列表</button><div class="nban"><span class="en">${n.en}</span><h3>${esc(n.t)}</h3><img src="${A+n.img}" alt=""></div><div class="nbody">${n.body}</div><p class="nsig">依可陪玩工作室</p>`;$('#na').scrollTop=0;if(anim)swap($('#na'))}
 
 /* ---- gacha ---- */
 const G=gacha.G,COST=gacha.COST;
@@ -1067,7 +1085,7 @@ document.addEventListener('click',e=>{
   else if(d.step){stepShow(+d.step)}
   else if(d.sg){selGame[cur]=d.sg;show(cur,false)}
   else if(d.copy){const c=P[+d.copy];E.copy(orderText(c,selGame[+d.copy]||c.games[0]),()=>{toast('已複製，貼到 Discord 下單頻道就好');sfx.chime()},()=>toast('無法自動複製，請手動選取文字'))}
-  else if(d.fav){const n=d.fav;favs=favs.includes(n)?favs.filter(x=>x!==n):[...favs,n];store.set('echoFav',favs);const on=favs.includes(n);t.setAttribute('aria-pressed',on);thumbs();if(on){burst(e.clientX,e.clientY,12);toast(`已收藏 ${n} ♥`)}}
+  else if(d.fav){const n=d.fav;favs=favs.includes(n)?favs.filter(x=>x!==n):[...favs,n];store.set('echoFav',favs);const on=favs.includes(n);thumbs();show(cur,false);if(on){burst(e.clientX,e.clientY,12);toast(`已收藏 ${n} ♥`)}}
   else if(d.tab){tab=d.tab;$$('.stabs button').forEach(b=>b.setAttribute('aria-selected',b===t));items()}
   else if(d.buy){buyK=d.buy;qty=1;buyRender();$('#mBuy').showModal();sfx.poke()}
   else if('buycopy' in d){E.copy(buyText(buyK,qty),()=>{toast('已複製，貼到 Discord 下單頻道就好');sfx.chime()},()=>toast('無法自動複製，請手動選取文字'))}
@@ -1075,7 +1093,8 @@ document.addEventListener('click',e=>{
   else if(d.m){$('#'+d.m).showModal();sfx.page()}
   else if(d.ch){chi=+d.ch;quests();page(true);sfx.page()}
   else if(d.quest){const i=+d.quest,was=qd.includes(i);qd=was?qd.filter(x=>x!==i):[...qd,i];store.set('xkQuests',qd);quests();page(false);if(!was){burst(e.clientX,e.clientY,14);sfx.chime();if(qd.length===STEPS.length)toast('全部任務完成！獲得稱號「依可新人」');else{const nx=STEPS.findIndex((_,k)=>!qd.includes(k));if(nx>=0)setTimeout(()=>{chi=nx;quests();page(true);sfx.page()},900)}}}
-  else if(d.n){ni=+d.n;notes();article(true);sfx.page()}
+  else if(d.n){ni=+d.n;notes();article(true);sfx.page();if(MOB.matches){$('#wb').classList.add('reading');$('#notice').scrollIntoView({behavior:RM?'auto':'smooth'})}}
+  else if('nback' in d){$('#wb').classList.remove('reading');$('#notice').scrollIntoView({behavior:RM?'auto':'smooth'})}
   else if(d.view){$$('dialog[open]').forEach(x=>x.close());if(!$('#wfx').hidden)closeW();cat='全部';cats();thumbs();show(+d.view);$('#members').scrollIntoView({behavior:RM?'auto':'smooth'})}
   else if(d.pull){pull(+d.pull)}
 });
