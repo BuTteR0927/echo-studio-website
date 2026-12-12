@@ -68,6 +68,7 @@ img{display:block;max-width:100%;height:auto}
 .ib>*{transform:rotate(-45deg)}
 .ib:hover{background:var(--pk);color:#fff}
 .ib svg{width:22px;height:22px}
+.mnu{display:none}
 .dc{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;background:var(--pk);color:#fff;text-decoration:none;font-weight:700;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
 .dc svg{width:22px;height:22px}
 
@@ -153,6 +154,200 @@ img{display:block;max-width:100%;height:auto}
 .next .grid b{display:block;font:400 22px Huninn;color:#fff}
 .next .grid small{font:600 11px Fredoka;letter-spacing:.16em;color:var(--gold)}
 
+/* ===== shared section ===== */
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+.sec{position:relative;padding:clamp(70px,9vw,120px) max(4vw,16px);overflow:hidden}
+.sec>*{max-width:1240px;margin-inline:auto}
+#members{background:#fff;background-image:radial-gradient(rgba(228,68,140,.12) 1.5px,transparent 1.8px);background-size:16px 16px}
+.shd{position:relative;text-align:center;margin-bottom:clamp(30px,4vw,48px);display:grid;justify-items:center;gap:8px}
+.shd .bgw{position:absolute;left:50%;top:50%;translate:-50% -62%;font:700 clamp(64px,13vw,170px)/1 Fredoka;color:rgba(228,68,140,.07);white-space:nowrap;pointer-events:none;z-index:-1}
+.shd>small{color:var(--pk);font-size:13px;display:flex;align-items:center;gap:10px}
+.shd>small::before,.shd>small::after{content:"";width:40px;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold))}
+.shd>small::after{transform:scaleX(-1)}
+.shd h2{font-size:clamp(34px,4.6vw,52px);color:var(--berry)}
+.shd p{margin:0;color:var(--soft);max-width:34em}
+.note{font-size:13px;color:var(--soft);margin:14px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;z-index:130;transform:translate(-50%,calc(100% + 40px));background:var(--berry);color:#fff;padding:12px 24px;border-left:4px solid var(--gold);font-weight:700;transition:transform .35s cubic-bezier(.3,1.4,.5,1);max-width:calc(100vw - 32px);text-align:center;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.toast.on{transform:translate(-50%,0)}
+.stars{color:var(--gold);letter-spacing:2px;text-shadow:0 1px 0 rgba(74,0,24,.25)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;font-weight:700;text-decoration:none;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--pk);color:#fff}
+.btn.sec{background:var(--sakura);color:var(--pk)}
+.btn.gold{background:linear-gradient(100deg,#f7d58c,var(--gold));color:var(--berry)}
+.btn svg{width:20px;height:20px}
+input[type=search],select{font:inherit;font-size:16px;min-height:44px;padding:6px 14px;border:2px solid var(--sakura);background:#fff;color:var(--ink);border-radius:4px}
+input[type=search]:focus,select:focus{border-color:var(--pk);outline:none}
+
+/* ===== members ===== */
+.roster{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.show{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:#fff;border:2px solid var(--pk);border-radius:4px 28px 4px 28px;box-shadow:0 16px 40px rgba(74,0,24,.12);overflow:hidden}
+.show::before{content:"";position:absolute;inset:6px;border:1px solid rgba(242,198,109,.7);border-radius:2px 24px 2px 24px;pointer-events:none;z-index:3}
+.portrait{position:relative;min-height:440px;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.portrait .rbg{position:absolute;inset:0;z-index:-1}
+.portrait .mc{position:absolute;width:140%;aspect-ratio:1;opacity:.35;animation:spin 50s linear infinite}
+.portrait .av{width:92%;filter:drop-shadow(0 12px 18px rgba(74,0,24,.25))}
+.portrait .av svg{display:block;width:100%;height:auto}
+.portrait .st,.th .st{position:absolute;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:#fff;color:var(--ink);padding:3px 10px;border-radius:999px}
+.portrait .st{left:16px;top:16px}
+.st i{width:8px;height:8px;border-radius:50%}
+.portrait .rar{position:absolute;left:16px;bottom:14px;font:700 34px/1 Fredoka;color:#fff;text-shadow:0 2px 0 rgba(74,0,24,.35);letter-spacing:.04em}
+.portrait .rar .stars{display:block;font-size:18px;letter-spacing:3px}
+.sinfo{padding:26px 26px 24px;display:grid;gap:12px;align-content:start}
+.sinfo h3{font-size:clamp(34px,3.6vw,44px);color:var(--berry);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sinfo h3 small{font:500 14px "Noto Sans TC";color:var(--soft)}
+.quote{margin:0;padding:10px 14px;background:var(--bg);border-left:3px solid var(--pk);font-size:15px;color:var(--ink);position:relative}
+.quote::before{content:"「";color:var(--pk)}.quote::after{content:"」";color:var(--pk)}
+.sinfo dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:15px}
+.sinfo dt{color:var(--soft)}.sinfo dd{margin:0;font-weight:500}
+.gsel{display:flex;flex-wrap:wrap;gap:6px}
+.gsel button{min-height:40px;padding:4px 14px;border:1.5px solid var(--pk);color:var(--pk);border-radius:4px;font-size:14px;font-weight:500;background:#fff}
+.gsel button[aria-pressed=true]{background:var(--pk);color:#fff}
+.sprice{display:flex;align-items:baseline;gap:6px;font:400 30px Huninn;color:var(--pk)}
+.sprice small{font:14px "Noto Sans TC";color:var(--soft)}
+.sacts{display:flex;flex-wrap:wrap;gap:10px}
+.fav{width:48px;height:48px;border:2px solid var(--pk);color:var(--pk);background:#fff;font-size:22px;transform:rotate(45deg);border-radius:6px;display:grid;place-items:center;transition:background .2s}
+.fav span{transform:rotate(-45deg)}
+.fav[aria-pressed=true]{background:var(--pk);color:#fff;animation:beat .5s}
+@keyframes beat{30%{transform:rotate(45deg) scale(1.25)}60%{transform:rotate(45deg) scale(.9)}}
+.show.swap .portrait .av{animation:avIn .55s cubic-bezier(.2,1.3,.4,1)}
+.show.swap .sinfo>*{animation:fadeR .5s both}
+.show.swap .sinfo>*:nth-child(2){animation-delay:.05s}.show.swap .sinfo>*:nth-child(3){animation-delay:.1s}.show.swap .sinfo>*:nth-child(4){animation-delay:.15s}.show.swap .sinfo>*:nth-child(5){animation-delay:.2s}
+@keyframes avIn{from{opacity:0;transform:translateX(-40px) scale(.9)}}
+@keyframes fadeR{from{opacity:0;transform:translateX(24px)}}
+.snav{position:absolute;z-index:4;top:50%;width:44px;height:44px;margin-top:-22px;background:rgba(255,255,255,.9);color:var(--pk);font-size:20px;border:2px solid var(--pk);border-radius:50%}
+.snav.p{left:10px}.snav.n{right:10px}
+.filters{display:grid;gap:10px;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip2{min-height:40px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--sakura);background:#fff;font-size:14px;font-weight:500;color:var(--ink);transition:all .2s}
+.chip2:hover{border-color:var(--pk)}
+.chip2[aria-pressed=true]{background:var(--berry);border-color:var(--berry);color:#fff}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,118px),1fr));gap:12px}
+.th{position:relative;display:grid;background:#fff;border:2px solid var(--sakura);border-radius:4px 16px 4px 16px;overflow:hidden;text-align:left;padding:0;transition:transform .2s,border-color .2s,box-shadow .2s;animation:thIn .5s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i)*50ms)}
+@keyframes thIn{from{opacity:0;transform:translateY(20px) scale(.9)}}
+.th:hover{transform:translateY(-4px);border-color:var(--pk)}
+.th[aria-current=true]{border-color:var(--pk);box-shadow:0 0 0 3px var(--pk),0 10px 20px rgba(228,68,140,.3)}
+.th .ta{aspect-ratio:1;overflow:hidden}
+.th .ta svg{width:100%;height:100%;display:block}
+.th .st{left:6px;top:6px;padding:2px 8px;font-size:11px}
+.th .tn{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 4px;white-space:nowrap;padding:6px 10px 8px;font:400 17px Huninn;color:var(--berry)}
+.th .tn .stars{font-size:11px;letter-spacing:0}
+.th .rb{height:4px}
+.th .hf{position:absolute;right:6px;top:4px;color:var(--pk);font-size:16px;text-shadow:0 0 3px #fff}
+.empty{grid-column:1/-1;text-align:center;padding:30px;border:2px dashed var(--sakura);color:var(--soft);display:grid;justify-items:center;gap:8px}
+.empty img{width:110px}
+
+/* ===== shop ===== */
+.shop{background:radial-gradient(ellipse at 50% 0,#7a0f3c 0,var(--berry) 60%);color:#ffe3ef}
+.shop::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(242,198,109,.18) 1.4px,transparent 1.8px);background-size:22px 22px;pointer-events:none}
+.shop .shd h2{color:#fff}.shop .shd p,.shop .note{color:#f3bcd5}
+.shop .shd .bgw{color:rgba(242,198,109,.08)}
+.shop .shd>small{color:var(--gold)}
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:26px;position:relative}
+.tab{min-height:46px;padding:0 26px;font:400 18px Huninn;color:#f3bcd5;border:1.5px solid rgba(242,198,109,.5);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);background:rgba(255,255,255,.04)}
+.tab[aria-selected=true]{background:linear-gradient(100deg,#f7d58c,var(--gold));color:var(--berry);border-color:var(--gold)}
+.items{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.item{position:relative;display:grid;gap:10px;padding:22px 20px 20px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1.5px solid rgba(242,198,109,.45);border-radius:4px 22px 4px 22px;text-align:left;color:inherit;transition:transform .25s,border-color .25s,box-shadow .25s;animation:thIn .5s both;animation-delay:calc(var(--i)*60ms);overflow:hidden}
+.item::after{content:"";position:absolute;top:0;bottom:0;width:50%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);transition:left .6s}
+.item:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 14px 30px rgba(0,0,0,.35),0 0 20px rgba(242,198,109,.25)}
+.item:hover::after{left:130%}
+.item .ic{width:64px;height:64px;display:grid;place-items:center;background:radial-gradient(circle,#ff7fb6,var(--pk));border-radius:50%;box-shadow:0 0 0 4px rgba(242,198,109,.35);color:#fff;font:700 22px Fredoka}
+.item h3{font-size:22px;color:#fff}
+.item p{margin:0;font-size:14px;color:#f3bcd5}
+.item .pr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px dashed rgba(242,198,109,.4)}
+.item .pr b{font:400 26px Huninn;color:var(--gold)}
+.item .pr small{font-size:13px;color:#f3bcd5;margin-left:4px}
+.item .pr span{font-size:13px;font-weight:700;color:var(--berry);background:var(--gold);padding:4px 12px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.item .tagx{position:absolute;right:14px;top:14px;font:600 10px Fredoka;letter-spacing:.14em;color:var(--gold);border:1px solid var(--gold);padding:2px 8px}
+dialog{border:0;padding:0;background:transparent;max-width:min(480px,calc(100vw - 24px));width:100%;color:var(--ink)}
+dialog::backdrop{background:rgba(42,0,14,.6);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.bx{position:relative;background:#fff;border:2px solid var(--gold);border-radius:4px 26px 4px 26px;padding:24px;display:grid;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.bx .hd{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px dashed var(--sakura)}
+.bx .hd .ic{width:56px;height:56px;flex:none;display:grid;place-items:center;background:radial-gradient(circle,#ff7fb6,var(--pk));border-radius:50%;color:#fff;font:700 20px Fredoka}
+.bx h3{font-size:26px;color:var(--berry)}
+.bx .hd small{display:block;color:var(--soft);font-size:14px}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.step{display:flex;align-items:center;border:2px solid var(--pk);border-radius:4px}
+.step button{width:44px;height:44px;font-size:22px;color:var(--pk)}
+.step output{min-width:3.6em;text-align:center;font:400 20px Huninn}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--soft)}
+.total b{font:400 34px Huninn;color:var(--pk)}
+.otext{background:var(--bg);padding:10px 12px;font-size:14px;border-left:3px solid var(--gold);overflow-wrap:anywhere}
+.bx .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;font-size:24px;color:var(--soft)}
+
+/* ===== guide (quests) ===== */
+.guide{background:linear-gradient(180deg,#fff7fb,#fde6f0)}
+.qwrap{max-width:860px!important;background:#fff;border:2px solid var(--pk);border-radius:4px 28px 4px 28px;box-shadow:0 16px 40px rgba(74,0,24,.1);overflow:hidden}
+.qhead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px 24px;background:var(--berry);color:#fff}
+.qhead b{font-size:20px;margin-right:10px}
+.qhead #qtxt{font:600 15px Fredoka;color:var(--gold)}
+.qbar{height:12px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pk),var(--gold));transition:width .6s cubic-bezier(.3,1.3,.5,1)}
+.love{font-size:14px;color:#f3bcd5}.love b{font:600 18px Fredoka;color:var(--gold)}
+.quests{list-style:none;margin:0;padding:8px 0}
+.q{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 24px;border-top:1px dashed var(--sakura);position:relative;transition:background .3s}
+.q:first-child{border-top:0}
+.q .no{width:52px;height:52px;display:grid;place-items:center;background:var(--sakura);color:var(--pk);font:700 20px Fredoka;transform:rotate(45deg);border-radius:8px;grid-row:span 2}
+.q .no span{transform:rotate(-45deg)}
+.q h3{font-size:21px;color:var(--berry)}
+.q p{margin:0;font-size:15px;color:var(--soft);grid-column:2}
+.q .rw{grid-column:2;font-size:13px;color:var(--pk)}
+.q .rw::before{content:"報酬：";color:var(--soft)}
+.q .qa{grid-row:1/span 3;grid-column:3;display:grid;gap:6px;justify-items:end}
+.q .qa .btn{min-height:42px;padding:0 18px;font-size:14px}
+.q.done{background:linear-gradient(90deg,rgba(242,198,109,.12),transparent)}
+.q.done .no{background:var(--gold);color:#fff}
+.q.done h3{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--pk)}
+.q .stamp{position:absolute;right:150px;top:50%;translate:0 -50%;font:700 18px Fredoka;letter-spacing:.1em;color:var(--pk);border:3px double var(--pk);padding:4px 12px;rotate:-14deg;opacity:0;pointer-events:none}
+.q.done .stamp{opacity:.8;animation:stamp .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{from{transform:scale(2.4);opacity:0}}
+.qdone{display:none;align-items:center;gap:16px;padding:18px 24px;background:linear-gradient(90deg,#fff3d6,#ffe4f0);border-top:2px solid var(--gold)}
+.qdone img{width:84px}
+.qdone.on{display:flex;animation:fadeUp .5s both}
+
+/* ===== notice ===== */
+.notice{background:#fff;background-image:radial-gradient(rgba(201,184,240,.25) 1.5px,transparent 1.8px);background-size:16px 16px}
+.board{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0;background:#fff;border:2px solid var(--pk);border-radius:4px 28px 4px 28px;box-shadow:0 16px 40px rgba(74,0,24,.1);overflow:hidden;min-height:440px}
+.btabs{display:grid;align-content:start;gap:4px;padding:16px 0 16px 16px;background:var(--bg);border-right:1px solid var(--sakura)}
+.btab{display:grid;text-align:left;padding:12px 18px;min-height:56px;font:400 19px Huninn;color:var(--ink);border-radius:4px 0 0 4px;position:relative}
+.btab small{font-size:10px;color:var(--pk)}
+.btab[aria-selected=true]{background:#fff;color:var(--pk);box-shadow:-3px 0 0 var(--pk)}
+.bbody{position:relative;padding:26px 30px 30px;padding-right:min(26%,230px)}
+.bbody h3{font-size:28px;color:var(--berry);margin-bottom:14px}
+.bbody>div{animation:fadeUp .4s both}
+.rules{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.rules li{padding:10px 12px 10px 38px;position:relative;border-bottom:1px dashed var(--sakura)}
+.rules li::before{content:"✦";position:absolute;left:12px;color:var(--gold)}
+details{border-bottom:1px dashed var(--sakura)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;padding:14px 4px;font-weight:700;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"Q";font:700 15px Fredoka;color:#fff;background:var(--pk);width:24px;height:24px;flex:none;display:grid;place-items:center;border-radius:4px;margin-right:4px}
+summary span{flex:1}
+summary::after{content:"+";font:26px/1 Huninn;color:var(--pk);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 14px 32px;color:var(--soft);animation:fadeUp .35s both}
+.peek{position:absolute;right:-10px;bottom:-10px;width:min(28%,250px);pointer-events:none;transform-origin:100% 100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.board:hover .peek{transform:rotate(-4deg) translateY(-6px)}
+
+/* ===== footer ===== */
+.foot{background:var(--berry);color:#ffe3ef;position:relative;overflow:hidden}
+.foot::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(242,198,109,.15) 1.4px,transparent 1.8px);background-size:22px 22px}
+.fin{position:relative;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:end;gap:20px;padding:60px max(4vw,16px) 0}
+.fin .fxk{width:100%;max-width:420px;justify-self:center;filter:drop-shadow(0 0 30px rgba(228,68,140,.5))}
+.fin>div{padding-bottom:60px;display:grid;gap:12px;justify-items:start}
+.fin small{color:var(--gold)}
+.fin h2{font-size:clamp(34px,4.6vw,54px);color:#fff}
+.fin p{margin:0;color:#f3bcd5;max-width:28em}
+.fbar{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px;padding:22px max(4vw,16px);background:#2e000f;border-top:1px solid rgba(242,198,109,.4)}
+.fbar img{width:min(180px,40vw);background:#fff;border-radius:6px;padding:4px}
+.fbar p{margin:0;font-size:14px;color:#f3bcd5}
+.menu a.soon{opacity:.55}
+
 /* cursor sparkle */
 .spark{position:fixed;pointer-events:none;z-index:120;font-size:16px;animation:spk .8s ease-out forwards}
 @keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(180deg);opacity:0}}
@@ -180,6 +375,35 @@ img{display:block;max-width:100%;height:auto}
 }
 .mctas{display:none;position:absolute;z-index:7;left:0;right:0;bottom:calc(max(3vh,16px) + 120px);justify-content:center;gap:10px;flex-wrap:wrap;padding:0 16px}
 .mctas .cta{min-height:50px;padding:0 24px;font-size:16px}
+@media(max-width:960px){
+  .ib.mnu{display:grid}
+  .menu.open{display:grid;position:fixed;top:70px;right:14px;left:14px;grid-template-columns:repeat(3,1fr);clip-path:none;border:2px solid var(--pk);border-radius:6px 20px 6px 20px;padding:8px;background:rgba(255,255,255,.96)}
+  .roster{grid-template-columns:minmax(0,1fr)}
+  .board{grid-template-columns:minmax(0,1fr)}
+  .btabs{grid-auto-flow:column;padding:10px 10px 0;border-right:0;border-bottom:1px solid var(--sakura)}
+  .btab{border-radius:4px 4px 0 0;text-align:center;justify-items:center}
+  .btab[aria-selected=true]{box-shadow:0 -3px 0 var(--pk)}
+  .bbody{padding:22px 18px 150px}
+  .peek{width:150px}
+  .fin{grid-template-columns:minmax(0,1fr);text-align:center}
+  .fin .fxk{max-width:240px;order:2}
+  .fin>div{justify-items:center;padding-bottom:0}
+}
+@media(max-width:640px){
+  .show{grid-template-columns:minmax(0,1fr)}
+  .portrait{min-height:300px}
+  .portrait .av{width:70%}
+  .snav{top:150px}
+  .thumbs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:104px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px}
+  .th{scroll-snap-align:start}
+  .q{grid-template-columns:44px minmax(0,1fr);padding:16px}
+  .q .no{width:40px;height:40px;font-size:16px}
+  .q .qa{grid-row:auto;grid-column:2;justify-items:start;display:flex;flex-wrap:wrap}
+  .q .stamp{right:16px;top:22px;translate:none}
+  .qhead{grid-template-columns:minmax(0,1fr) auto;padding:14px 16px}
+  .qbar{grid-column:1/-1;grid-row:2}
+  .frow{grid-template-columns:minmax(0,1fr)}
+}
 @media(max-width:520px){.brand span{display:none}.dc span{display:none}.dc{padding:0 14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero .e{opacity:1}#fx{display:none}}
 </style>
@@ -218,12 +442,13 @@ img{display:block;max-width:100%;height:auto}
   <a class="brand" href="#top"><img src="assets/logo-echo.webp" alt="Echo" width="1920" height="1080"><span>依可陪玩工作室</span></a>
   <nav class="menu" aria-label="主選單">
     <a href="#top" class="act"><b>首頁</b><small>HOME</small></a>
-    <a href="#soon"><b>陪陪</b><small>MEMBERS</small></a>
-    <a href="#soon"><b>招募</b><small>RECRUIT</small></a>
-    <a href="#soon"><b>商店</b><small>SHOP</small></a>
-    <a href="#soon"><b>任務</b><small>GUIDE</small></a>
-    <a href="#soon"><b>公告</b><small>NOTICE</small></a>
+    <a href="#members"><b>陪陪</b><small>MEMBERS</small></a>
+    <a href="#recruit" class="soon" title="第三步製作中"><b>招募</b><small>RECRUIT</small></a>
+    <a href="#shop"><b>商店</b><small>SHOP</small></a>
+    <a href="#guide"><b>任務</b><small>GUIDE</small></a>
+    <a href="#notice"><b>公告</b><small>NOTICE</small></a>
   </nav>
+  <button class="ib mnu" id="mnu" aria-label="選單" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   <button class="ib" id="snd" aria-label="音效開關" aria-pressed="false"><svg><use href="#i-off"/></svg></button>
   <a class="dc" href="https://discord.gg/BkwYcdhCSN" target="_blank" rel="noopener"><svg><use href="#i-dc"/></svg><span>Discord</span></a>
 </header>
@@ -265,14 +490,14 @@ img{display:block;max-width:100%;height:auto}
       <p class="e e3">找個可愛的陪陪一起打遊戲、聊聊天。挑好喜歡的陪陪，預約、詢問和付款都在依可的 Discord 裡，由機器人幫你完成。</p>
       <div class="ctas e e4">
         <a class="cta pri" href="https://discord.gg/BkwYcdhCSN" target="_blank" rel="noopener"><svg><use href="#i-dc"/></svg><span><small>JOIN DISCORD</small>加入依可 Discord</span></a>
-        <a class="cta sec" href="#soon"><svg><use href="#i-user"/></svg><span><small>MEMBERS</small>看看陪陪</span></a>
+        <a class="cta sec" href="#members"><svg><use href="#i-user"/></svg><span><small>MEMBERS</small>看看陪陪</span></a>
       </div>
       <div class="stat e e5"><span class="chip"><i></i><span id="online">5 位陪陪在線（示範）</span></span><span class="chip g">支援 特戰英豪・英雄聯盟・TFT・Apex・三角洲・語聊</span></div>
     </div>
   </div>
   <div class="mctas">
     <a class="cta pri" href="https://discord.gg/BkwYcdhCSN" target="_blank" rel="noopener"><svg><use href="#i-dc"/></svg>加入 Discord</a>
-    <a class="cta sec" href="#soon">看看陪陪</a>
+    <a class="cta sec" href="#members">看看陪陪</a>
   </div>
   <div class="dlg" id="dlg" role="button" tabindex="0" aria-label="依小可的對話，點擊看下一句">
     <div class="face"><img id="face" src="assets/xk-shy-side.webp" alt=""></div>
@@ -283,17 +508,84 @@ img{display:block;max-width:100%;height:auto}
   <span class="ver">VER 2.0 · PREVIEW</span>
 </main>
 
-<section class="next" id="soon">
-  <h2>其他區塊施工中</h2>
-  <p>這是第一步的首頁設計稿。確認風格後，下面會依序做出這些區塊：</p>
-  <div class="grid">
-    <div><small>MEMBERS</small><b>陪陪名冊</b></div>
-    <div><small>RECRUIT</small><b>招募抽卡</b></div>
-    <div><small>SHOP</small><b>商店價目</b></div>
-    <div><small>GUIDE</small><b>新手任務</b></div>
-    <div><small>NOTICE</small><b>公告 &amp; FAQ</b></div>
+<!-- ===== MEMBERS ===== -->
+<section class="sec" id="members">
+  <div class="shd"><span class="bgw">MEMBERS</span><small class="en">MEMBERS</small><h2>陪陪名冊</h2><p>點名冊裡的陪陪看詳細檔案。選好想玩的項目，複製下單資訊貼到 Discord 就好。</p></div>
+  <div class="roster">
+    <article class="show" id="show" aria-live="polite"></article>
+    <div class="pick">
+      <div class="filters">
+        <div class="chips" id="gameChips" role="group" aria-label="依遊戲篩選"></div>
+        <div class="frow">
+          <input type="search" id="q" placeholder="搜尋名字或聲線" aria-label="搜尋陪陪">
+          <select id="sort" aria-label="排序"><option value="on">在線優先</option><option value="star">星級高到低</option><option value="fav">我的收藏</option></select>
+        </div>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <p class="note">陪陪、星級與在線狀態都是示範內容，上線前會換成工作室的真實資料。</p>
+    </div>
   </div>
 </section>
+
+<!-- ===== SHOP ===== -->
+<section class="sec shop" id="shop">
+  <div class="shd"><span class="bgw">SHOP</span><small class="en">SHOP</small><h2>商店</h2><p>所有陪陪統一價格，單位為新台幣。選好商品可以算好總價，再把下單資訊帶去 Discord。</p></div>
+  <div class="tabs" role="tablist" aria-label="商品分類">
+    <button role="tab" class="tab" data-tab="game" aria-selected="true">遊戲陪玩</button>
+    <button role="tab" class="tab" data-tab="voice" aria-selected="false">語聊 &amp; 唱歌</button>
+  </div>
+  <div class="items" id="items"></div>
+  <p class="note" style="text-align:center">想玩的遊戲不在清單上？可以先到 Discord 問問看，開放後會更新在這裡。</p>
+</section>
+
+<!-- ===== GUIDE ===== -->
+<section class="sec guide" id="guide">
+  <div class="shd"><span class="bgw">GUIDE</span><small class="en">BEGINNER QUESTS</small><h2>新手任務</h2><p>網站只負責展示，預約、詢問、付款都在 Discord 由機器人處理。照著任務做，五步就能開黑。</p></div>
+  <div class="qwrap">
+    <div class="qhead">
+      <div><b class="disp">任務進度</b><span id="qtxt">0 / 5</span></div>
+      <div class="qbar"><i id="qbar"></i></div>
+      <div class="love">依小可好感度 <b id="love">0</b></div>
+    </div>
+    <ol class="quests" id="quests"></ol>
+  </div>
+</section>
+
+<!-- ===== NOTICE ===== -->
+<section class="sec notice" id="notice">
+  <div class="shd"><span class="bgw">NOTICE</span><small class="en">NOTICE</small><h2>公告</h2><p>陪玩須知和常見問題都在這裡，下單前看一下喔。</p></div>
+  <div class="board">
+    <div class="btabs" role="tablist" aria-label="公告分類">
+      <button role="tab" class="btab" data-b="rules" aria-selected="true"><small class="en">RULES</small>陪玩須知</button>
+      <button role="tab" class="btab" data-b="faq" aria-selected="false"><small class="en">FAQ</small>常見問題</button>
+    </div>
+    <div class="bbody">
+      <div id="b-rules"><h3>陪玩須知</h3><ul class="rules" id="rules"></ul></div>
+      <div id="b-faq" hidden><h3>常見問題</h3><div id="faqs"></div></div>
+      <img class="peek" src="assets/xk-bored.webp" alt="" width="1024" height="1024" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="foot">
+  <div class="fin">
+    <img class="fxk" src="assets/xk-shy-front.webp" alt="" width="1024" height="1024" loading="lazy">
+    <div>
+      <small class="en">JOIN US</small>
+      <h2>準備好開黑了嗎？</h2>
+      <p>加入依可的 Discord，跟機器人說一聲，就能找到今天的陪陪。</p>
+      <a class="cta pri" href="https://discord.gg/BkwYcdhCSN" target="_blank" rel="noopener"><svg><use href="#i-dc"/></svg><span><small>JOIN DISCORD</small>加入依可 Discord</span></a>
+    </div>
+  </div>
+  <div class="fbar">
+    <img src="assets/logo-echo.webp" alt="ECHO 依可陪玩工作室" width="1920" height="1080" loading="lazy">
+    <p>依可陪玩工作室 · Game Companion Studio · Est. 2026<br>Discord：<a href="https://discord.gg/BkwYcdhCSN" target="_blank" rel="noopener">discord.gg/BkwYcdhCSN</a></p>
+  </div>
+</footer>
+
+<dialog id="buy" aria-label="購買確認"><div class="bx" id="bx"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 {
@@ -386,21 +678,154 @@ if(!RM&&matchMedia('(hover:hover)').matches){
 }
 
 /* ---- particles: sakura hearts + gold glints ---- */
-const cv=$('#fx'),g=cv.getContext('2d');let W,H,P=[],vis=true;
+const cv=$('#fx'),g=cv.getContext('2d');let W,H,PT=[],vis=true;
 const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};
 if(!RM){
   size();addEventListener('resize',size);
   const mk=()=>({x:Math.random()*W,y:-20-Math.random()*H,vy:.4+Math.random()*.8,vx:-.3+Math.random()*.4,s:6+Math.random()*10,r:Math.random()*6,vr:(Math.random()-.5)*.04,k:Math.random(),ph:Math.random()*6});
-  P=Array.from({length:innerWidth<700?22:44},()=>{const p=mk();p.y=Math.random()*H;return p});
+  PT=Array.from({length:innerWidth<700?22:44},()=>{const p=mk();p.y=Math.random()*H;return p});
   new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(cv);
   (function draw(t){requestAnimationFrame(draw);if(!vis)return;g.clearRect(0,0,W,H);
-    for(const p of P){p.y+=p.vy;p.x+=p.vx+Math.sin(t/900+p.ph)*.3;p.r+=p.vr;if(p.y>H+20){Object.assign(p,mk());p.y=-20}
+    for(const p of PT){p.y+=p.vy;p.x+=p.vx+Math.sin(t/900+p.ph)*.3;p.r+=p.vr;if(p.y>H+20){Object.assign(p,mk());p.y=-20}
       g.save();g.translate(p.x,p.y);g.rotate(p.r);
       if(p.k<.55){g.globalAlpha=.55;g.fillStyle=p.k<.3?'#ff9cc8':'#f7c1d9';g.beginPath();const s=p.s;g.moveTo(0,s*.3);g.bezierCurveTo(-s*.6,-s*.3,-s*.25,-s*.8,0,-s*.4);g.bezierCurveTo(s*.25,-s*.8,s*.6,-s*.3,0,s*.3);g.fill()}
       else{const tw=.4+.6*Math.abs(Math.sin(t/400+p.ph));g.globalAlpha=tw;g.fillStyle=p.k<.8?'#f2c66d':'#c9b8f0';const s=p.s*.5;g.beginPath();g.moveTo(0,-s);g.quadraticCurveTo(0,0,s,0);g.quadraticCurveTo(0,0,0,s);g.quadraticCurveTo(0,0,-s,0);g.quadraticCurveTo(0,0,0,-s);g.fill()}
       g.restore()}
   })(0);
 }
+
+/* ===================== STEP 2: sections ===================== */
+const DC='https://discord.gg/BkwYcdhCSN';
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SVC={
+ '特戰英豪':{p:300,u:'小時',d:'5v5 戰術射擊，排位、一般都可以',ic:'VAL',cat:'game'},
+ '英雄聯盟':{p:300,u:'小時',name:'英雄聯盟 峽谷／ARAM',d:'召喚峽谷或隨機單中 ARAM',ic:'LoL',cat:'game'},
+ '聯盟戰棋':{p:280,u:'小時',name:'聯盟戰棋 TFT',d:'一起研究陣容、輕鬆下棋',ic:'TFT',cat:'game'},
+ 'Apex':{p:300,u:'小時',name:'Apex 英雄',d:'大逃殺組隊，報點、救人包辦',ic:'APX',cat:'game'},
+ '三角洲行動':{p:300,u:'小時',d:'戰術射擊，烽火地帶、全面戰場',ic:'DF',cat:'game'},
+ '其他遊戲':{p:280,u:'小時',d:'工作室有開放的其他遊戲，請先在 Discord 確認',ic:'+',cat:'game'},
+ '語聊':{p:200,u:'半小時',name:'語音聊天',d:'不玩遊戲，單純聊天陪伴',ic:'♥',cat:'voice'},
+ '唱歌':{p:100,u:'首',d:'點歌、生日歌、睡前歌都可以',ic:'♪',cat:'voice'}
+};
+const GAMES=['特戰英豪','英雄聯盟','聯盟戰棋','Apex','三角洲行動','語聊','唱歌'];
+const P=[
+ {n:'小柚',g:'女',v:'甜妹音',games:['英雄聯盟','聯盟戰棋','語聊'],s:'on',r:5,rank:'英雄聯盟 鑽石',hue:'#ff9cc6',t:'笑點很低的輔助控，ARAM 也會一直誇你打得好。',time:'每天 20:00–02:00'},
+ {n:'阿澈',g:'男',v:'少年音',games:['特戰英豪','Apex','三角洲行動'],s:'on',r:5,rank:'特戰英豪 超凡',hue:'#a9c4ff',t:'槍法穩、報點清楚，想上分找我。',time:'平日 21:00 後'},
+ {n:'奶糖',g:'女',v:'軟萌音',games:['聯盟戰棋','語聊','唱歌'],s:'busy',r:4,rank:'聯盟戰棋 大師',hue:'#ffd9a0',t:'喜歡慢慢下棋跟睡前聊天，不趕路。',time:'週末全天'},
+ {n:'星野',g:'男',v:'低音炮',games:['英雄聯盟','特戰英豪','語聊'],s:'on',r:5,rank:'英雄聯盟 大師',hue:'#c9b8f0',t:'聲音很好睡，打野帶飛也可以。',time:'每天 22:00–04:00'},
+ {n:'布丁',g:'女',v:'元氣音',games:['Apex','三角洲行動','英雄聯盟'],s:'off',r:4,rank:'Apex 白金',hue:'#ffc48a',t:'很吵但很開心，輸了也會逗你笑。',time:'週二、四、六'},
+ {n:'夜貓',g:'女',v:'御姐音',games:['特戰英豪','三角洲行動','語聊'],s:'on',r:5,rank:'特戰英豪 神話',hue:'#bfe0f5',t:'冷靜指揮型，深夜場專屬。',time:'每天 00:00–06:00'},
+ {n:'檸檬',g:'男',v:'溫柔音',games:['聯盟戰棋','英雄聯盟'],s:'busy',r:4,rank:'聯盟戰棋 鑽石',hue:'#d8f0a0',t:'新手友善，不會的都可以慢慢教。',time:'平日 19:00–23:00'},
+ {n:'栗子',g:'女',v:'奶音',games:['英雄聯盟','唱歌','語聊'],s:'on',r:4,rank:'英雄聯盟 黃金',hue:'#ffb3b3',t:'會唱歌也會講故事，陪你到想睡為止。',time:'每天 21:00–01:00'}
+];
+const ST={on:['在線','#2fd17a'],busy:['陪玩中','#ffb020'],off:['休息中','#a8a8b4']};
+const RAR={5:['SSR','linear-gradient(160deg,#fff3d6,#f2c66d 60%,#e4448c)','#f2c66d'],4:['SR','linear-gradient(160deg,#f3eeff,#c9b8f0 60%,#e4448c)','#c9b8f0']};
+const STEPS=[
+ ['加入 Discord','點連結加入依可伺服器，先看一下公告。','依小可好感度 +10',{href:DC,label:'前往 Discord',ext:1}],
+ ['挑選陪陪','在陪陪名冊看介紹，複製想要的下單資訊。','依小可好感度 +10',{href:'#members',label:'看陪陪名冊'}],
+ ['跟機器人下單','到下單頻道使用機器人，填寫陪陪、項目與時段。','依小可好感度 +10'],
+ ['確認並付款','機器人會給你確認單與付款方式，完成後通知陪陪。','依小可好感度 +10'],
+ ['開始開黑','陪陪會在約定時間進語音房找你。','依小可好感度 +20、稱號「依可新人」']
+];
+const RULES=['預約時間到後 10 分鐘內未進語音房，以開始計時處理。','請互相尊重，禁止騷擾、辱罵或要求違規內容。','陪陪有權拒絕不舒服的要求，並可隨時結束服務。','不提供代練、外掛或任何違反遊戲規範的服務。','付款完成並經機器人確認後，才算預約成功。','未滿 18 歲請在家長同意下使用服務。'];
+const FAQ=[['目前支援哪些遊戲？','特戰英豪、英雄聯盟（峽谷／ARAM）、聯盟戰棋 TFT、Apex、三角洲行動，以及語聊和唱歌。沒有列入的遊戲暫時不支援陪玩。'],['為什麼網站不能直接下單？','所有訂單都由 Discord 機器人統一處理，方便確認時段、付款與客服，紀錄也都會留在你的 Discord 裡。'],['可以先跟陪陪聊聊再決定嗎？','可以，在 Discord 透過機器人開詢問單就好，客服或陪陪會回覆你。'],['可以取消或改時間嗎？','開始前 2 小時通知可免費改期一次；臨時取消請依 Discord 公告的退款規則處理。'],['付款方式有哪些？','付款方式由 Discord 機器人在確認訂單時提供，以伺服器公告為準。'],['想加入成為陪陪？','歡迎！在 Discord 的招募頻道填寫申請，我們會盡快聯絡你。']];
+
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400)};
+const copy=(txt,ok)=>{const done=()=>{toast(ok);sfx.start()};if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done,()=>toast('無法自動複製，請手動選取文字'));else toast('無法自動複製，請手動選取文字')};
+document.querySelectorAll('#onlineCount,#online').forEach(el=>el.textContent=`${P.filter(c=>c.s==='on').length} 位陪陪在線（示範）`);
+
+/* placeholder cat avatar in the new palette */
+const avatar=(c,id,bare)=>`<svg viewBox="0 0 200 200" aria-hidden="true">${bare?'':`<defs><pattern id="pd${id}" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.5" fill="#e4448c" opacity=".22"/></pattern></defs><rect width="200" height="200" fill="${c.hue}"/><rect width="200" height="200" fill="url(#pd${id})"/>`}<g transform="translate(100 118)"><path d="M-50-24-43-74-12-48ZM50-24 43-74 12-48Z" fill="#fff" stroke="#3a1027" stroke-width="4" stroke-linejoin="round"/><path d="M-44-32-40-62-22-46ZM44-32 40-62 22-46Z" fill="#ffc2dc"/><ellipse rx="58" ry="52" fill="#fff" stroke="#3a1027" stroke-width="4"/><ellipse cx="-21" cy="-2" rx="6.5" ry="9" fill="#3a1027"/><ellipse cx="21" cy="-2" rx="6.5" ry="9" fill="#3a1027"/><circle cx="-19" cy="-6" r="2.4" fill="#fff"/><circle cx="23" cy="-6" r="2.4" fill="#fff"/><ellipse cx="-36" cy="14" rx="10" ry="5.5" fill="#ff7fb6" opacity=".5"/><ellipse cx="36" cy="14" rx="10" ry="5.5" fill="#ff7fb6" opacity=".5"/><path d="M-8 13q4 5 8 0q4 5 8 0" fill="none" stroke="#3a1027" stroke-width="3" stroke-linecap="round"/>${c.g==='女'?'<g transform="translate(30 -50) rotate(18)"><path d="M0 0-18-10-18 10ZM0 0 18-10 18 10Z" fill="#c9b8f0" stroke="#3a1027" stroke-width="3" stroke-linejoin="round"/><circle r="4.5" fill="#c9b8f0" stroke="#3a1027" stroke-width="3"/></g>':'<path d="M34-66l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f2c66d" stroke="#3a1027" stroke-width="2.5" stroke-linejoin="round"/>'}</g></svg>`;
+
+/* ---- members ---- */
+let favs=store.get('echoFav',[]),game='全部',cur=0,selGame={};
+const stars=n=>'★'.repeat(n);
+function chips(){$('#gameChips').innerHTML=['全部',...GAMES].map(g=>`<button class="chip2" data-g="${esc(g)}" aria-pressed="${g===game}">${esc(g)}</button>`).join('')}
+function list(){
+  const q=$('#q').value.trim(),sort=$('#sort').value,o={on:0,busy:1,off:2};
+  let L=P.map((c,i)=>({c,i})).filter(({c})=>(game==='全部'||c.games.includes(game))&&(!q||(c.n+c.v+c.games.join()).includes(q)));
+  if(sort==='fav')L=L.filter(({c})=>favs.includes(c.n));
+  L.sort(sort==='star'?(a,b)=>b.c.r-a.c.r||o[a.c.s]-o[b.c.s]:(a,b)=>o[a.c.s]-o[b.c.s]);
+  return L;
+}
+function thumbs(){
+  const L=list();
+  $('#thumbs').innerHTML=L.length?L.map(({c,i},k)=>`<button class="th" style="--i:${k}" data-pick="${i}" aria-current="${i===cur}" aria-label="${esc(c.n)}，${RAR[c.r][0]}，${ST[c.s][0]}"><div class="ta">${avatar(c,'t'+i)}</div><span class="st"><i style="background:${ST[c.s][1]}"></i>${ST[c.s][0]}</span>${favs.includes(c.n)?'<span class="hf">♥</span>':''}<div class="tn">${esc(c.n)}<span class="stars">${stars(c.r)}</span></div><div class="rb" style="background:${RAR[c.r][2]}"></div></button>`).join('')
+  :`<div class="empty"><img src="assets/xk-cry.webp" alt="">${$('#sort').value==='fav'?'還沒有收藏的陪陪……按愛心收藏吧。':'找不到符合條件的陪陪，換個遊戲或關鍵字試試。'}</div>`;
+}
+const orderText=(c,g)=>`【依可陪玩 下單】陪陪：${c.n}｜項目：${g}｜時段：（請填寫）｜數量：1`;
+function show(i,anim=true){
+  cur=i;const c=P[i],g=selGame[i]||c.games[0],v=SVC[g],R=RAR[c.r];
+  const el=$('#show');
+  el.innerHTML=`<div class="portrait"><div class="rbg" style="background:radial-gradient(circle at 50% 55%,${c.hue} 0,transparent 55%),${R[1]}"></div><svg class="mc" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".8"><circle r="96"/><circle r="88" stroke-dasharray="2 4"/><rect x="-60" y="-60" width="120" height="120"/><rect x="-60" y="-60" width="120" height="120" transform="rotate(45)"/><circle r="60"/></g></svg><div class="av">${avatar(c,'s'+i,1)}</div><span class="st"><i style="background:${ST[c.s][1]}"></i>${ST[c.s][0]}</span><div class="rar">${R[0]}<span class="stars">${stars(c.r)}</span></div><button class="snav p" data-step="-1" aria-label="上一位">‹</button><button class="snav n" data-step="1" aria-label="下一位">›</button></div>
+  <div class="sinfo"><h3>${esc(c.n)}<small>${esc(c.g)}・${esc(c.v)}</small></h3><p class="quote">${esc(c.t)}</p>
+  <dl><dt>段位</dt><dd>${esc(c.rank)}</dd><dt>可約時段</dt><dd>${esc(c.time)}</dd></dl>
+  <div><div style="font-size:14px;color:var(--soft);margin-bottom:6px">選擇項目</div><div class="gsel">${c.games.map(x=>`<button data-sg="${esc(x)}" aria-pressed="${x===g}">${esc(x)}</button>`).join('')}</div></div>
+  <div class="sprice">NT$${v.p}<small>／${v.u}</small></div>
+  <div class="sacts"><button class="btn pri" data-copy="${i}">複製下單資訊</button><a class="btn sec" href="${DC}" target="_blank" rel="noopener"><svg><use href="#i-dc"/></svg>Discord</a><button class="fav" data-fav="${esc(c.n)}" aria-pressed="${favs.includes(c.n)}" aria-label="收藏 ${esc(c.n)}"><span>♥</span></button></div></div>`;
+  if(anim&&!RM){el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')}
+  document.querySelectorAll('.th').forEach(t=>t.setAttribute('aria-current',+t.dataset.pick===i));
+}
+function stepShow(d){const L=list();if(!L.length)return;let k=L.findIndex(x=>x.i===cur);k=k<0?0:(k+d+L.length)%L.length;show(L[k].i);sfx.click()}
+$('#q').addEventListener('input',()=>thumbs());$('#sort').addEventListener('change',()=>thumbs());
+$('#show').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')stepShow(-1);if(e.key==='ArrowRight')stepShow(1)});
+$('#thumbs').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')stepShow(-1);if(e.key==='ArrowRight')stepShow(1)});
+
+/* ---- shop ---- */
+let tab='game',buyK=null,qty=1;
+function items(){
+  $('#items').innerHTML=Object.entries(SVC).filter(([,v])=>v.cat===tab).map(([k,v],n)=>`<button class="item" style="--i:${n}" data-buy="${esc(k)}"><span class="tagx">${v.cat==='game'?'GAME':'VOICE'}</span><span class="ic">${esc(v.ic)}</span><h3>${esc(v.name||k)}</h3><p>${esc(v.d)}</p><span class="pr"><b>NT$${v.p}<small>／${v.u}</small></b><span>選購</span></span></button>`).join('');
+}
+const buyText=()=>{const v=SVC[buyK];return `【依可陪玩 下單】項目：${buyK}｜數量：${qty} ${v.u==='首'?'首':v.u==='半小時'?'個半小時':'小時'}｜陪陪：（可不指定）｜時段：（請填寫）`};
+function buyRender(){const v=SVC[buyK],unit=v.u==='首'?'首':v.u==='半小時'?'× 半小時':'小時';
+  $('#bx').innerHTML=`<button class="x" data-close aria-label="關閉">×</button><div class="hd"><span class="ic">${esc(v.ic)}</span><div><h3>${esc(v.name||buyK)}</h3><small>NT$${v.p}／${v.u}</small></div></div>
+  <div class="qty"><span>數量</span><div class="step"><button data-q="-1" aria-label="減少">−</button><output id="qo">${qty} ${unit}</output><button data-q="1" aria-label="增加">＋</button></div></div>
+  <div class="total"><span>預估總價</span><b>NT$${v.p*qty}</b></div>
+  <div class="otext">${esc(buyText())}</div>
+  <div class="acts"><button class="btn pri" data-buycopy>複製下單資訊</button><a class="btn gold" href="${DC}" target="_blank" rel="noopener">前往 Discord</a></div>
+  <p class="note" style="margin:0">實際金額以 Discord 機器人的確認單為準。</p>`}
+
+/* ---- quests ---- */
+let qd=store.get('xkQuests',[]);
+function quests(){
+  $('#quests').innerHTML=STEPS.map((q,i)=>{const d=qd.includes(i);return `<li class="q${d?' done':''}"><span class="no"><span>${d?'✓':i+1}</span></span><h3>${esc(q[0])}</h3><p>${esc(q[1])}</p><span class="rw">${esc(q[2])}</span><div class="qa">${q[3]?`<a class="btn sec" href="${q[3].href}"${q[3].ext?' target="_blank" rel="noopener"':''}>${q[3].label}</a>`:''}<button class="btn ${d?'sec':'pri'}" data-quest="${i}" aria-pressed="${d}">${d?'取消完成':'完成'}</button></div><span class="stamp">CLEAR</span></li>`}).join('')+`<li class="qdone${qd.length===STEPS.length?' on':''}"><img src="assets/xk-surprised.webp" alt=""><div><b class="disp" style="font-size:20px;color:var(--berry)">全部任務完成！</b><br><span style="color:var(--soft)">依小可：你、你很厲害嘛……那就快點去 Discord 開黑啦！</span></div></li>`;
+  const n=qd.length;$('#qtxt').textContent=`${n} / ${STEPS.length}`;$('#qbar').style.width=n/STEPS.length*100+'%';
+  $('#love').textContent=qd.reduce((a,i)=>a+(i===4?20:10),0);
+}
+
+/* ---- notice ---- */
+$('#rules').innerHTML=RULES.map(r=>`<li>${esc(r)}</li>`).join('');
+$('#faqs').innerHTML=FAQ.map((f,i)=>`<details${i?'':' open'}><summary><span>${esc(f[0])}</span></summary><p>${esc(f[1])}</p></details>`).join('');
+
+/* ---- one click handler for all of step 2 ---- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.g){game=d.g;chips();thumbs();const L=list();if(L.length&&!L.some(x=>x.i===cur))show(L[0].i)}
+  else if(d.pick){show(+d.pick);sfx.click();if(innerWidth<=960)$('#show').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+  else if(d.step){stepShow(+d.step)}
+  else if(d.sg){selGame[cur]=d.sg;show(cur,false)}
+  else if(d.copy){const c=P[+d.copy];copy(orderText(c,selGame[+d.copy]||c.games[0]),'已複製，貼到 Discord 下單頻道就好')}
+  else if(d.fav){const n=d.fav;favs=favs.includes(n)?favs.filter(x=>x!==n):[...favs,n];store.set('echoFav',favs);const on=favs.includes(n);t.setAttribute('aria-pressed',on);thumbs();if(on){burst(e.clientX,e.clientY,12);toast(`已收藏 ${n} ♥`)}}
+  else if(d.tab){tab=d.tab;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b===t));items()}
+  else if(d.buy){buyK=d.buy;qty=1;buyRender();$('#buy').showModal();sfx.poke()}
+  else if(d.q){qty=Math.max(1,Math.min(12,qty+ +d.q));buyRender()}
+  else if('buycopy' in d){copy(buyText(),'已複製，貼到 Discord 下單頻道就好')}
+  else if('close' in d){$('#buy').close()}
+  else if(d.quest){const i=+d.quest;const was=qd.includes(i);qd=was?qd.filter(x=>x!==i):[...qd,i];store.set('xkQuests',qd);quests();if(!was){burst(e.clientX,e.clientY,14);sfx.start();if(qd.length===STEPS.length)toast('全部任務完成！獲得稱號「依可新人」')}}
+  else if(d.b){document.querySelectorAll('.btab').forEach(b=>b.setAttribute('aria-selected',b===t));$('#b-rules').hidden=d.b!=='rules';$('#b-faq').hidden=d.b!=='faq'}
+});
+$('#buy').addEventListener('click',e=>{if(e.target.id==='buy')$('#buy').close()});
+
+/* ---- mobile menu + active nav + soon ---- */
+const menu=$('.menu'),mnu=$('#mnu');
+mnu.addEventListener('click',()=>{const o=menu.classList.toggle('open');mnu.setAttribute('aria-expanded',o);sfx.click()});
+menu.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;menu.classList.remove('open');mnu.setAttribute('aria-expanded','false');if(a.classList.contains('soon')){e.preventDefault();toast('招募抽卡製作中，第三步就會開放！')}});
+const navA=[...menu.querySelectorAll('a')];
+const secIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id='#'+en.target.id;navA.forEach(a=>a.classList.toggle('act',a.getAttribute('href')===id))}}),{rootMargin:'-45% 0px -50% 0px'});
+['top','members','shop','guide','notice'].forEach(id=>secIO.observe(document.getElementById(id)));
+
+chips();thumbs();show(0,false);items();quests();
 }
 </script>
 </body>
